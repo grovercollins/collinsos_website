@@ -266,6 +266,18 @@
       box-shadow: var(--shadow);
       transform: rotate(1deg);
     }
+    /* The hero dashboard is a drawing, not a screenshot: say so on it. */
+    .illustrative-tag {
+      position: absolute; top: -13px; right: 26px; z-index: 2;
+      transform: rotate(-1deg);
+      padding: 5px 11px; border-radius: 999px;
+      background: #0d1b2f; color: #fff;
+      font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .screenshot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .screenshot-grid figure { margin: 0; }
+    .screenshot-grid img { width: 100%; border-radius: 14px; border: 1px solid rgba(215,223,233,.9); box-shadow: var(--shadow); }
+    .screenshot-grid figcaption { margin-top: 8px; font-size: .85rem; color: #5b6b80; }
     .dashboard::after {
       content: "";
       position: absolute;
@@ -635,7 +647,11 @@
           </div>
         </div>
 
-        <div class="dashboard" aria-label="Collins dashboard preview">
+        <div class="dashboard" role="img" aria-label="Illustration of the Collins firm dashboard, with sample data">
+          <span class="illustrative-tag">Illustration · sample data</span>
+          <!-- TODO(Grover): swap this drawing for a real screenshot of the
+               product (a demo firm, no client data) once one is approved.
+               Until then it stays labeled as an illustration. -->
           <div class="app-shell">
             <aside class="sidebar">
               <div class="side-dot"></div>
@@ -929,7 +945,7 @@
               <div class="side-foot">All data isolated to your firm</div>
             </aside>
             <div class="mini-main">
-              <div class="crumb">Collins Legal · Home</div>
+              <div class="crumb">Sample firm · Home</div>
               <h4>Good morning, Jordan.</h4>
               <div class="stats four">
                 <div class="stat"><small>Trust balance</small><b>$84,120.55</b></div>
@@ -977,7 +993,7 @@
               <div class="side-foot">All data isolated to your firm</div>
             </aside>
             <div class="mini-main">
-              <div class="crumb">Collins Legal · Payments</div>
+              <div class="crumb">Sample firm · Payments</div>
               <h4>Payments</h4>
               <div class="stats" style="margin-bottom:18px">
                 <div class="stat"><small>Net</small><b>$23,410.18</b></div>
@@ -1019,7 +1035,7 @@
               <div class="side-foot">All data isolated to your firm</div>
             </aside>
             <div class="mini-main">
-              <div class="crumb">Collins Legal · Docket &amp; deadlines</div>
+              <div class="crumb">Sample firm · Docket &amp; deadlines</div>
               <h4>Every clock the firm lives by.</h4>
               <div class="mini-cols">
                 <div class="panel">
@@ -1067,7 +1083,7 @@
               <div class="side-foot">All data isolated to your firm</div>
             </aside>
             <div class="mini-main">
-              <div class="crumb">Collins Legal · Calendar</div>
+              <div class="crumb">Sample firm · Calendar</div>
               <h4>Jul 5–11, 2026</h4>
               <div class="cal-legend">
                 <span><i class="dot" style="background:#2c4a7c"></i>J. Whitfield</span>
@@ -1174,7 +1190,7 @@
               <div class="side-foot">All data isolated to your firm</div>
             </aside>
             <div class="mini-main">
-              <div class="crumb">Collins Legal · Marketing</div>
+              <div class="crumb">Sample firm · Marketing</div>
               <h4>Where clients and fees come from.</h4>
               <div class="stats four" style="margin-bottom:18px">
                 <div class="stat"><small>Fees collected</small><b>$412,880</b></div>
@@ -1216,7 +1232,7 @@
               <div class="side-foot">All data isolated to your firm</div>
             </aside>
             <div class="mini-main">
-              <div class="crumb">Collins Legal · Generate documents · Check writing</div>
+              <div class="crumb">Sample firm · Generate documents · Check writing</div>
               <h4>Review the writing before it goes out.</h4>
               <div class="wc-draft">Dear Ms. Calloway, Enclosed please find the the settlement agreement for you're review. Pursuant to our conversation heretofore, we has proposed a revised payment schedule for your consideration.</div>
               <div class="wc-opts"><span>Tone: <b>Plain English</b></span><span>Thorough style rules: <b>on</b></span><span>Voice: <b>“short sentences, no Latin”</b></span></div>
@@ -1252,6 +1268,42 @@
           <div class="compare-row"><div>Separate tools, bolted together with add-ons</div><div>One system, built around the matter</div></div>
           <div class="compare-row"><div>Your firm adapts to the software</div><div>The software is deployed on your terms</div></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PLACEHOLDERS — hidden until Grover supplies REAL material.
+         Remove the `hidden` attribute to show a section.
+         Rules: real product screenshots only (a demo firm, never client
+         data); real, attributable customer words only, with written
+         permission. No invented testimonials, logos, metrics, awards or
+         compliance claims.
+         ============================================================ -->
+    <section id="screenshots" hidden>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Screenshots</span>
+          <h2>The real product, not a mockup.</h2>
+          <p><!-- TODO(Grover): one sentence on what the screenshots show. --></p>
+        </div>
+        <div class="screenshot-grid">
+          <!-- TODO(Grover): add 3–6 real screenshots, e.g.
+               <figure><img src="assets/screens/home.png" alt="Home — Get started checklist" loading="lazy"><figcaption>Home</figcaption></figure>
+               Suggested: Home (Get started), a matter file, the invoice
+               draft, Generate documents, Trust & escrow, Calendar. -->
+        </div>
+      </div>
+    </section>
+
+    <section id="proof" hidden>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">From firms using Collins</span>
+          <h2><!-- TODO(Grover): heading once there is real proof to show. --></h2>
+        </div>
+        <!-- TODO(Grover): real quotes or short case studies only — name,
+             role, firm, and written permission on file. Leave this section
+             hidden until then. -->
       </div>
     </section>
 
