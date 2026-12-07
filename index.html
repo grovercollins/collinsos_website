@@ -3,32 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Collins is a private operating system for law firms. Every firm gets its own isolated database, client data never trains public models, and firms that need maximum isolation can run Collins entirely on hardware they control." />
+  <title>Collins OS — Practice management software for small law firms</title>
+  <meta name="description" content="Collins OS is practice management for solo and small law firms: matters, time, invoices, trust accounting and deadlines, with a separate database for every firm. 14-day free trial." />
   <meta name="theme-color" content="#0d1b2f" />
   <meta name="robots" content="index, follow" />
-  <title>Collins — Private Law Practice Management Software</title>
-
-  <!-- Canonical -->
   <link rel="canonical" href="https://collinsos.com/" />
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/collins-icon-512.png" />
-  <link rel="apple-touch-icon" href="assets/collins-icon-512.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/collins-icon-512.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Collins" />
-  <meta property="og:title" content="Collins — A private operating system for modern law firms" />
-  <meta property="og:description" content="Everyone wants the AI. Nobody wants the exposure. Collins runs your matters, documents, billing, and AI on a graduated trust model — from an isolated database per firm to fully firm-controlled hardware." />
+  <meta property="og:site_name" content="Collins OS" />
+  <meta property="og:title" content="Collins OS — Practice management for small law firms" />
+  <meta property="og:description" content="Matters, time, invoices, trust accounting and deadlines in one place, with a separate database for every firm. 14-day free trial, no card required." />
   <meta property="og:url" content="https://collinsos.com/" />
   <meta property="og:image" content="https://collinsos.com/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-
-  <!-- Twitter -->
+  <meta property="og:image:alt" content="Collins OS — practice management for small law firms" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Collins — A private operating system for modern law firms" />
-  <meta name="twitter:description" content="Everyone wants the AI. Nobody wants the exposure. A private legal OS — isolated data per firm, up to fully firm-controlled hardware." />
+  <meta name="twitter:title" content="Collins OS — Practice management for small law firms" />
+  <meta name="twitter:description" content="Matters, time, invoices, trust accounting and deadlines in one place, with a separate database for every firm. 14-day free trial, no card required." />
   <meta name="twitter:image" content="https://collinsos.com/assets/og-image.png" />
 
   <!-- Google Tag Manager -->
@@ -38,1330 +34,461 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-5LDCBR4H');</script>
   <!-- End Google Tag Manager -->
+  <!-- TODO(Grover): the site loads Google Tag Manager (and, through it, Google Analytics). The
+       draft Privacy Policy says "no advertising trackers". Either keep GTM and say so in the
+       policy (attorney to review), or remove this snippet before launch. -->
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy: #0d1b2f;
-      --navy-2: #142640;
-      --slate: #64748b;
-      --muted: #edf1f6;
-      --line: #dde4ec;
-      --stone: #b9afa4;
-      --blue: #7386a0;
-      --white: #ffffff;
-      --shadow: 0 24px 70px rgba(13, 27, 47, 0.12);
-      --radius: 24px;
+  <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://collinsos.com/#org",
+      "name": "Collins OS",
+      "url": "https://collinsos.com/",
+      "logo": "https://collinsos.com/assets/collins-icon-512.png",
+      "email": "hello@collinsos.com",
+      "legalName": "Collins Legal, PLC",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4101 Charlotte Avenue, Suite F186",
+        "addressLocality": "Nashville",
+        "addressRegion": "TN",
+        "postalCode": "37209",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Collins OS",
+      "url": "https://collinsos.com/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "publisher": {
+        "@id": "https://collinsos.com/#org"
+      },
+      "description": "Practice management software for solo and small law firms.",
+      "offers": {
+        "@type": "Offer",
+        "price": "49",
+        "priceCurrency": "USD",
+        "description": "Per user per month. 14-day free trial, no credit card required."
+      }
     }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--navy);
-      background: #fbfcfe;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-    button, input { font: inherit; }
-
-    .container {
-      width: min(1180px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    .nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(251, 252, 254, 0.86);
-      border-bottom: 1px solid rgba(221, 228, 236, 0.8);
-    }
-    nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-family: "Manrope", sans-serif;
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
-    .brand-mark {
-      width: 38px;
-      height: 41px;
-      object-fit: contain;
-      display: block;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      color: #405169;
-      font-size: 0.95rem;
-    }
-    .nav-links a:hover { color: var(--navy); }
-    .nav-actions { display: flex; align-items: center; gap: 12px; }
-    .menu-btn { display: none; border: 0; background: transparent; font-size: 1.5rem; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 20px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      font-weight: 600;
-      transition: 0.2s ease;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--navy);
-      color: var(--white);
-      box-shadow: 0 12px 30px rgba(13, 27, 47, 0.18);
-    }
-    .btn-primary:hover { transform: translateY(-2px); background: #142640; }
-    .btn-secondary { background: var(--white); border-color: var(--line); }
-    .btn-secondary:hover { transform: translateY(-2px); border-color: #bcc8d6; }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 104px 0 88px;
-      background:
-        radial-gradient(circle at 85% 20%, rgba(115, 134, 160, 0.16), transparent 30%),
-        radial-gradient(circle at 8% 15%, rgba(185, 175, 164, 0.18), transparent 28%);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.02fr 0.98fr;
-      gap: 68px;
-      align-items: center;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 11px;
-      border-radius: 999px;
-      background: #eef2f7;
-      color: #52647b;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--stone);
-    }
-    h1, h2, h3 { font-family: "Manrope", sans-serif; line-height: 1.08; margin: 0; }
-    h1 {
-      margin-top: 22px;
-      max-width: 760px;
-      font-size: clamp(3.1rem, 7vw, 6.2rem);
-      letter-spacing: -0.065em;
-    }
-    h1 span { color: #6c7f98; }
-    .hero-copy p {
-      max-width: 650px;
-      margin: 26px 0 30px;
-      font-size: 1.15rem;
-      color: #56677d;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .trust-row {
-      margin-top: 34px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      color: #6b7a8d;
-      font-size: 0.88rem;
-    }
-    .trust-row span::before { content: "✓"; margin-right: 7px; color: var(--navy); font-weight: 700; }
-    .hero-terms { margin: 14px 0 0; font-size: .88rem; font-weight: 600; color: #52647b; }
-    .hero-proof { margin: 18px 0 0; font-size: .92rem; color: #52647b; }
-    .hero-proof b { color: var(--navy); }
-
-    /* --- Before / after Collins --- */
-    .switch-grid { display: grid; grid-template-columns: 1fr 56px 1fr; gap: 18px; align-items: stretch; }
-    .switch-card { padding: 32px; border-radius: 26px; background: white; border: 1px solid var(--line); }
-    .switch-card.after { background: var(--navy); color: white; border-color: var(--navy); box-shadow: var(--shadow); display: flex; flex-direction: column; }
-    .switch-card.after ul { margin: auto 0; gap: 16px; }
-    .switch-label {
-      font-family: "Manrope", sans-serif; font-weight: 700;
-      font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
-      color: #6b7a8d; margin-bottom: 18px;
-    }
-    .switch-card.after .switch-label { color: var(--stone); }
-    .switch-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    .switch-card.before li { padding: 10px 14px; border: 1px dashed var(--line); border-radius: 12px; background: #f7f9fc; font-weight: 600; font-size: .95rem; }
-    .switch-card.before li span { display: block; font-weight: 400; font-size: .84rem; color: #6b7a8d; margin-top: 2px; }
-    .switch-card.after li { position: relative; padding-left: 26px; font-size: 1rem; }
-    .switch-card.after li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: var(--stone); }
-    .switch-arrow { display: grid; place-items: center; font-size: 1.6rem; color: #6b7a8d; }
-    @media (max-width: 900px) {
-      .switch-grid { grid-template-columns: 1fr; }
-      .switch-arrow { transform: rotate(90deg); padding: 4px 0; }
-    }
-    .nav-signin-mobile { display: none; }
-
-    /* --- Pricing --- */
-    .pricing-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; align-items: stretch; }
-    .price-card {
-      display: flex; flex-direction: column;
-      padding: 36px; border-radius: 26px;
-      background: white; border: 1px solid var(--line);
-    }
-    .price-card.featured { background: var(--navy); color: white; border-color: var(--navy); box-shadow: var(--shadow); }
-    .price-plan { font-family: "Manrope", sans-serif; font-weight: 700; font-size: 1.1rem; }
-    .price-num { margin: 14px 0 2px; font-family: "Manrope", sans-serif; font-size: 3.4rem; font-weight: 700; letter-spacing: -.045em; line-height: 1; }
-    .price-num small { font-size: 1.05rem; font-weight: 600; letter-spacing: 0; color: inherit; opacity: .72; }
-    .price-sub { font-size: .92rem; opacity: .78; margin-bottom: 20px; }
-    .price-list { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 11px; font-size: .95rem; }
-    .price-list li { padding-left: 26px; position: relative; }
-    .price-list li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: var(--stone); }
-    .price-card:not(.featured) .price-list li::before { color: var(--navy); }
-    .price-card .btn { margin-top: auto; align-self: flex-start; }
-    .price-card.featured .btn { background: white; color: var(--navy); }
-    .price-foot { margin-top: 14px; font-size: .8rem; opacity: .66; }
-    .founder-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      align-self: flex-start;
-      margin-bottom: 18px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--stone);
-      color: var(--navy);
-      font-family: "Manrope", sans-serif;
-      font-weight: 700;
-      font-size: .72rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .cta .founder-badge { margin: 0 0 18px; }
-    @media (max-width: 860px) { .pricing-grid { grid-template-columns: 1fr; } }
-
-    .dashboard {
-      position: relative;
-      padding: 18px;
-      border: 1px solid rgba(215, 223, 233, 0.9);
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.82);
-      box-shadow: var(--shadow);
-      transform: rotate(1deg);
-    }
-    .dashboard::after {
-      content: "";
-      position: absolute;
-      inset: 16px -18px -18px 16px;
-      border-radius: 28px;
-      background: rgba(13, 27, 47, 0.08);
-      z-index: -1;
-      filter: blur(1px);
-    }
-    .app-shell {
-      overflow: hidden;
-      min-height: 510px;
-      border-radius: 18px;
-      background: #f5f7fa;
-      border: 1px solid #e2e8f0;
-      display: grid;
-      grid-template-columns: 88px 1fr;
-    }
-    .sidebar { padding: 18px 14px; background: var(--navy); color: white; }
-    .side-dot { width: 34px; height: 34px; border-radius: 11px; background: white; opacity: .95; margin-bottom: 26px; }
-    .side-item { width: 100%; height: 10px; border-radius: 99px; background: rgba(255,255,255,.22); margin: 17px 0; }
-    .side-item.active { background: #b9afa4; }
-    .app-main { padding: 22px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
-    .topbar h3 { font-size: 1.25rem; }
-    .avatar { width: 34px; height: 34px; border-radius: 50%; background: #d7dee7; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .stat, .panel { background: white; border: 1px solid #e2e8f0; border-radius: 14px; }
-    .stat { padding: 15px; }
-    .stat b { display:block; font-size:1.25rem; }
-    .stat small { color:#7a8798; }
-    .panels { margin-top: 14px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 14px; }
-    .panel { padding: 18px; }
-    .panel-title { font-weight: 700; margin-bottom: 14px; }
-    .case-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 12px 0; border-bottom: 1px solid #edf1f5; }
-    .case-row:last-child { border-bottom: 0; }
-    .case-row span { font-size: .83rem; color: #6c7b8f; }
-    .status { align-self:center; padding: 4px 8px; border-radius: 999px; font-size: .7rem; background: #eef2f7; }
-    .activity { height: 150px; display: flex; align-items: end; gap: 8px; padding-top: 20px; }
-    .bar { flex:1; border-radius: 7px 7px 2px 2px; background: linear-gradient(180deg,#7e8fa6,#d0d8e1); }
-
-    section { padding: 100px 0; }
-    .section-head { max-width: 760px; margin-bottom: 44px; }
-    .section-head h2 { font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -0.045em; }
-    .section-head p { color: #617188; font-size: 1.05rem; margin-top: 18px; }
-
-    .privacy {
-      background: var(--navy);
-      color: white;
-      border-radius: 38px;
-      padding: 64px;
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 54px;
-    }
-    .privacy h2 { font-size: clamp(2.4rem, 4.8vw, 4.6rem); letter-spacing: -0.055em; }
-    .privacy p { color: #c8d2df; }
-    .privacy-cards { display: grid; gap: 14px; }
-    .privacy-card { padding: 20px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.10); }
-    .privacy-card b { display:block; margin-bottom: 6px; }
-    .privacy-card span { color:#c8d2df; font-size:.94rem; }
-
-    /* --- Boundary diagram (inside the navy .privacy card) --- */
-    .boundary { margin-top: 8px; }
-    .boundary svg { display: block; width: 100%; height: auto; }
-    .b-box { fill: rgba(255,255,255,.05); stroke: rgba(255,255,255,.22); }
-    .b-label { fill: #9fb0c4; }
-    .b-chip { fill: rgba(255,255,255,.09); stroke: rgba(255,255,255,.14); }
-    .b-text { fill: #ffffff; }
-    .b-ai { fill: rgba(185,175,164,.14); stroke: rgba(185,175,164,.55); }
-    .b-muted { fill: #a9b7c8; }
-    .b-on { stroke: var(--stone); stroke-width: 2; fill: none; }
-    .b-off { stroke: #5b6d85; stroke-width: 1.5; fill: none; stroke-dasharray: 5 6; }
-    .b-door-on { fill: rgba(185,175,164,.16); stroke: var(--stone); }
-    .b-door-off { fill: rgba(255,255,255,.03); stroke: #4e6076; }
-    .b-on-text { fill: #e2d9cd; }
-    .b-off-text { fill: #8296ad; }
-
-    /* --- Egress register --- */
-    .egress { margin-top: 34px; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; overflow: hidden; }
-    .egress-head, .egress-row {
-      display: grid;
-      grid-template-columns: 1.1fr .5fr 1.2fr 1.1fr;
-      gap: 20px;
-      padding: 16px 22px;
-      align-items: start;
-    }
-    .egress-head {
-      background: rgba(255,255,255,.06);
-      font-size: .7rem; font-weight: 700; letter-spacing: .08em;
-      text-transform: uppercase; color: #9fb0c4;
-    }
-    .egress-row { border-top: 1px solid rgba(255,255,255,.09); font-size: .92rem; color: #c8d2df; }
-    .egress-row b { display: block; color: #fff; font-weight: 600; margin-bottom: 3px; }
-    .door { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: .68rem; font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
-    .door.on { background: rgba(185,175,164,.22); color: #e6ddd2; border: 1px solid rgba(185,175,164,.6); }
-    .door.off { background: rgba(255,255,255,.05); color: #93a3b7; border: 1px solid rgba(255,255,255,.16); }
-    .egress-note { margin-top: 22px; font-size: .92rem; color: #a9b7c8; max-width: 74ch; }
-    .egress-note b { color: #fff; font-weight: 600; }
-    .privacy-wide { grid-column: 1 / -1; }
-    .privacy-cards.trio { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }
-    @media (max-width: 900px) { .privacy-cards.trio { grid-template-columns: 1fr; } }
-
-    @media (max-width: 860px) {
-      .egress-head { display: none; }
-      .egress-row { grid-template-columns: 1fr; gap: 8px; padding: 20px 22px; }
-    }
-
-    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .feature-card {
-      min-height: 250px;
-      padding: 28px;
-      border-radius: 22px;
-      background: white;
-      border: 1px solid var(--line);
-      transition: .2s ease;
-    }
-    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 18px 45px rgba(13,27,47,.08); }
-    .feature-icon { width: 44px; height: 44px; border-radius: 12px; background: #edf1f6; display:grid; place-items:center; margin-bottom: 24px; font-weight:700; color:#64758c; }
-    .feature-card h3 { font-size: 1.25rem; margin-bottom: 12px; }
-    .feature-card p { color: #64748b; margin: 0; }
-
-    /* --- Graduated trust model --- */
-    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .trust-card {
-      display: flex; flex-direction: column;
-      padding: 28px;
-      border-radius: 22px;
-      background: white;
-      border: 1px solid var(--line);
-    }
-    .trust-tier {
-      display: inline-flex; align-self: flex-start;
-      padding: 5px 11px; border-radius: 999px;
-      margin-bottom: 16px;
-      font-family: "Manrope", sans-serif; font-weight: 700;
-      font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
-      background: #eef2f7; color: #52647b;
-    }
-    .trust-card.better .trust-tier { background: #dce4ee; color: var(--navy); }
-    .trust-card.best .trust-tier { background: var(--navy); color: white; }
-    .trust-card h3 { font-size: 1.25rem; margin-bottom: 12px; }
-    .trust-card p { color: #64748b; margin: 0 0 18px; }
-    .trust-fit { margin-top: auto; font-size: .84rem; font-weight: 600; color: #6b7a8d; }
-    .trust-note {
-      margin: 26px auto 0; max-width: 720px; text-align: center;
-      font-size: .96rem; color: #52647b;
-    }
-    @media (max-width: 900px) { .trust-grid { grid-template-columns: 1fr; } }
-
-    .preview-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
-    .tab {
-      border: 1px solid var(--line);
-      background: white;
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-weight: 600;
-      color: #5b6b82;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-    .tab:hover { border-color: #bcc8d6; }
-    .tab.active { background: var(--navy); border-color: var(--navy); color: white; }
-    .window {
-      display: none;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: white;
-      box-shadow: var(--shadow);
-    }
-    .window.active { display: block; }
-    .window-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: #f7f9fc; }
-    .window-dot { width: 11px; height: 11px; border-radius: 50%; background: #dde4ec; }
-    .window-title { margin-left: 10px; font-size: .85rem; color: #6b7a8d; font-weight: 600; }
-    .window-body { padding: 26px; }
-    .app-frame { display: grid; grid-template-columns: 178px 1fr; min-height: 470px; }
-    .mini-side { display: flex; flex-direction: column; gap: 2px; padding: 18px 12px; background: var(--navy); color: white; font-size: .8rem; }
-    .side-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-family: "Manrope", sans-serif; font-weight: 700; font-size: .92rem; letter-spacing: .02em; text-transform: uppercase; }
-    .side-brand img { width: 20px; height: 22px; object-fit: contain; filter: brightness(0) invert(1); }
-    .side-sec { margin: 12px 0 4px; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.42); }
-    .side-link { padding: 6px 9px; border-radius: 8px; color: rgba(255,255,255,.72); }
-    .side-link.on { background: rgba(255,255,255,.14); color: white; font-weight: 600; }
-    .side-foot { margin-top: auto; padding: 0 9px; font-size: .62rem; line-height: 1.5; color: rgba(255,255,255,.45); }
-    .mini-main { padding: 22px 24px; background: #fbfcfe; }
-    .crumb { margin-bottom: 12px; font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a97a8; }
-    .mini-main h4 { margin: 0 0 18px; font-family: "Manrope", sans-serif; font-size: 1.5rem; letter-spacing: -.03em; }
-    .stats.four { grid-template-columns: repeat(4, 1fr); }
-    .mini-cols { display: grid; grid-template-columns: 1.3fr .9fr; gap: 14px; margin-top: 14px; }
-    .matter-num { margin-right: 8px; color: #8a97a8; font-size: .8rem; font-weight: 400; }
-    .chip { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: #eef2f7; color: #52647b; white-space: nowrap; }
-    .chip.trust { background: #efe9e2; color: #7a6a55; }
-    .neg { color: #b0483f; }
-    .bill-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
-    .bill-table th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; color: #7a8798; padding: 0 12px 12px; border-bottom: 1px solid var(--line); }
-    .bill-table td { padding: 14px 12px; border-bottom: 1px solid #edf1f5; }
-    .bill-table tr:last-child td { border-bottom: 0; }
-    .pill { padding: 4px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; background: #eef2f7; color: #52647b; white-space: nowrap; }
-    .pill.paid { background: #e7f2ea; color: #2f6b43; }
-    .pill.sent { background: #e9eef8; color: #3b5b8f; }
-    .rev-row { display: grid; grid-template-columns: 185px 1fr; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid #edf1f5; }
-    .rev-row:last-child { border-bottom: 0; }
-    .rev-name b { display: block; font-size: .9rem; }
-    .rev-name small { color: #7a8798; font-size: .75rem; }
-    .rev-track { display: flex; align-items: center; gap: 10px; }
-    .rev-bar { height: 14px; border-radius: 4px; background: #3d5170; flex-shrink: 0; }
-    .rev-track span { font-size: .85rem; color: #40506a; font-weight: 600; white-space: nowrap; }
-    .wc-draft { background: #f6f8fb; border: 1px solid #e3e9f0; border-radius: 10px; padding: 12px 14px; font-size: .85rem; line-height: 1.55; color: #40506a; margin-bottom: 12px; }
-    .wc-opts { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: .72rem; color: #6c7b8f; margin-bottom: 12px; }
-    .wc-opts b { color: #24344d; font-weight: 600; }
-    .wc-sugg { padding: 8px 0; border-bottom: 1px solid #edf1f5; }
-    .wc-sugg:last-child { border-bottom: 0; }
-    .wc-kind { font-size: .62rem; text-transform: uppercase; letter-spacing: .07em; color: #7a8798; margin-bottom: 2px; }
-    .wc-fix { font-size: .86rem; }
-    .wc-fix s { opacity: .65; }
-    .wc-note { font-size: .76rem; color: #7a8798; }
-    .week-wrap { overflow-x: auto; }
-    .week { min-width: 780px; }
-    .cal-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; font-size: .72rem; color: #6c7b8f; }
-    .cal-legend span { display: inline-flex; align-items: center; gap: 6px; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; }
-    .cal-heads, .cal-allday, .cal-grid { display: grid; grid-template-columns: 44px repeat(7, 1fr); gap: 0 4px; }
-    .cal-heads { margin-bottom: 6px; }
-    .day-head { text-align: center; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #7a8798; }
-    .day-head b { display: block; width: 26px; margin: 2px auto 0; font-size: .95rem; letter-spacing: 0; color: var(--navy); }
-    .day-head.today b { background: var(--navy); color: white; border-radius: 8px; }
-    .cal-allday { margin-bottom: 8px; align-items: start; }
-    .allday-label { font-size: .58rem; text-transform: uppercase; letter-spacing: .06em; color: #8a97a8; padding-top: 3px; }
-    .banner { margin-bottom: 2px; padding: 3px 6px; border-radius: 6px; font-size: .58rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .time-col { position: relative; height: 360px; }
-    .time-col span { position: absolute; right: 8px; transform: translateY(-50%); font-size: .58rem; color: #8a97a8; }
-    .day-track { position: relative; height: 360px; border-top: 1px solid var(--line); background: repeating-linear-gradient(180deg, #eef2f7 0 1px, transparent 1px 40px); }
-    .day-track.weekend { background-color: #f7f9fc; }
-    .ev { position: absolute; left: 2px; right: 2px; padding: 2px 5px; border-radius: 5px; font-size: .56rem; font-weight: 600; line-height: 1.25; overflow: hidden; }
-    .ev i { font-style: normal; opacity: .7; margin-right: 3px; }
-    .ev-a { background: #dbe5f5; color: #2c4a7c; }
-    .ev-b { background: #d9ecdf; color: #2f6b43; }
-    .ev-c { background: #f5dedb; color: #a04a40; }
-    .ev-d { background: #e6dcf2; color: #5d3f85; }
-    .ev-e { background: #e3e9f0; color: #4a5b72; }
-    .ev-f { background: #f3e5d3; color: #8a5a2a; }
-    .day-label { margin: 14px 0 2px; font-size: .66rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #8a97a8; }
-    .day-label:first-of-type { margin-top: 0; }
-    .cal-row { display: grid; grid-template-columns: 62px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid #edf1f5; font-size: .9rem; }
-    .cal-row:last-child { border-bottom: 0; }
-    .cal-row time { padding-top: 2px; color: #8a97a8; font-weight: 600; font-size: .78rem; }
-    .cal-row b { display: block; }
-    .cal-row span { color: #6c7b8f; font-size: .82rem; }
-    .calc-result { margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #f7f9fc; font-size: .9rem; }
-    .calc-result b { display: block; font-size: 1.05rem; }
-    .calc-result span { color: #b0483f; font-size: .82rem; }
-    .sample-note { margin-top: 14px; font-size: .8rem; color: #8a97a8; text-align: right; }
-    @media (max-width: 760px) {
-      .app-frame { grid-template-columns: 1fr; min-height: 0; }
-      .mini-side { display: none; }
-      .mini-main { padding: 18px; }
-      .mini-cols { grid-template-columns: 1fr; }
-      .stats.four { grid-template-columns: 1fr 1fr; }
-      .bill-table th:nth-child(3), .bill-table td:nth-child(3) { display: none; }
-      .rev-row { grid-template-columns: 1fr; gap: 4px; }
-    }
-
-    .compare { background: #f0f3f7; }
-    .compare-table { overflow:hidden; border-radius: 24px; border:1px solid var(--line); background:white; }
-    .compare-row { display:grid; grid-template-columns: 1fr 1fr; border-bottom:1px solid var(--line); }
-    .compare-row:last-child { border-bottom:0; }
-    .compare-row div { padding: 20px 24px; }
-    .compare-row div:first-child { color:#78869a; border-right:1px solid var(--line); }
-    .compare-row div:last-child { font-weight:600; }
-    .compare-row.header { background:var(--navy); color:white; font-size:.85rem; text-transform:uppercase; letter-spacing:.08em; }
-    .compare-row.header div:first-child { color:#c8d2df; }
-
-    .cta {
-      text-align:center;
-      padding: 76px 32px;
-      border-radius: 34px;
-      background: linear-gradient(135deg, #0d1b2f, #263a57);
-      color:white;
-    }
-    .cta h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); letter-spacing:-.05em; }
-    .cta p { max-width:650px; margin:20px auto 28px; color:#cbd5e1; }
-    .signup { display:flex; max-width:560px; margin:0 auto; gap:10px; }
-    .signup input { flex:1; min-width:0; min-height:52px; border-radius:12px; border:0; padding:0 16px; }
-    .signup .btn { background:white; color:var(--navy); }
-
-    footer { padding: 36px 0 50px; }
-    .footer-row { display:flex; justify-content:space-between; gap:24px; align-items:center; color:#718096; font-size:.9rem; }
-    .footer-links { display:flex; gap:18px; }
-
-    @media (max-width: 900px) {
-      .hero-grid, .privacy { grid-template-columns: 1fr; }
-      .hero { padding-top: 72px; }
-      .dashboard { transform:none; }
-      .features-grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { display:none; position:absolute; left:20px; right:20px; top:76px; flex-direction:column; align-items:stretch; padding:20px; background:white; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); }
-      .nav-links.open { display:flex; }
-      .menu-btn { display:block; }
-      .nav-actions .btn-secondary { display:none; }
-      .nav-actions .btn-primary { min-height:42px; padding:0 14px; font-size:.88rem; }
-      .nav-signin-mobile { display:block; }
-    }
-    @media (max-width: 640px) {
-      .container { width:min(100% - 26px, 1180px); }
-      .hero { padding:58px 0 66px; }
-      h1 { font-size: 3.25rem; }
-      section { padding:72px 0; }
-      .privacy { padding:34px 24px; border-radius:26px; }
-      .features-grid { grid-template-columns:1fr; }
-      .stats { grid-template-columns:1fr; }
-      .panels { grid-template-columns:1fr; }
-      .app-shell { grid-template-columns:62px 1fr; min-height:480px; }
-      .compare-row { grid-template-columns:1fr; }
-      .compare-row div:first-child { border-right:0; border-bottom:1px solid var(--line); }
-      .compare-row.header { display:none; }
-      .signup { flex-direction:column; }
-      .footer-row { flex-direction:column; align-items:flex-start; }
-    }
-  </style>
+  ]
+}
+  </script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LDCBR4H"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LDCBR4H" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="nav-wrap">
     <div class="container">
-      <nav>
-        <a class="brand" href="#top" aria-label="Collins home">
-          <img class="brand-mark" src="assets/collins-mark.png" alt="" aria-hidden="true" />
-          <span>collins</span>
+      <nav class="site-nav" aria-label="Main">
+        <a class="brand" href="/">
+          <img src="/assets/collins-mark.png" width="26" height="28" alt="" />
+          <span>collins</span> <small>OS</small>
         </a>
         <div class="nav-links" id="navLinks">
-          <a href="#platform">Platform</a>
-          <a href="#private-ai">Private AI</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it works</a>
           <a href="#security">Security</a>
-          <a href="#preview">Preview</a>
           <a href="#pricing">Pricing</a>
-          <a href="#comparison">Why Collins</a>
+          <a href="#faq">FAQ</a>
           <a class="nav-signin-mobile" href="https://app.collinsos.com/login">Sign in</a>
         </div>
         <div class="nav-actions">
           <a class="btn btn-secondary" href="https://app.collinsos.com/login">Sign in</a>
-          <a class="btn btn-primary" href="https://app.collinsos.com/signup">Try Collins</a>
-          <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+          <a class="btn btn-primary" href="https://app.collinsos.com/signup">Start free trial</a>
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         </div>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-h">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">Private legal infrastructure</span>
-          <h1>Your firm deserves its own <span>operating system.</span></h1>
-          <p>Run your entire firm from one private operating system — matters, documents, billing, intake, e-signature, calendaring, client portal, and a legal AI that knows your files. One login. One database, your firm's own, never training a public model. And firms that want maximum isolation can run Collins on hardware they control — where nothing leaves unless you turn it on.</p>
+        <div>
+          <span class="eyebrow">Practice management for small law firms</span>
+          <h1 id="hero-h">One system to run your firm, <span>with your data kept yours.</span></h1>
+          <p class="hero-sub">Collins OS brings matters, time, invoices, trust accounting and deadlines together for solo and small firms. One price per user, every feature included, and a separate database for every firm.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://app.collinsos.com/signup">Try Collins in your firm</a>
-            <a class="btn btn-secondary" href="#security">See what leaves</a>
+            <a class="btn btn-primary btn-lg" href="https://app.collinsos.com/signup">Start your free trial</a>
+            <a class="btn btn-lg" href="#how-it-works">See how it works</a>
           </div>
-          <p class="hero-proof">Used every day to run <b>Collins Legal</b> — before it was ever offered to another firm. Every release is proven in production before it ships.</p>
-          <p class="hero-terms">Founding firm pricing — $49 per user/month, locked for 24 months · two-week pilot · no card to start</p>
-          <div class="trust-row">
-            <span>Isolated database per firm</span>
-            <span>Client data never trains public models</span>
-            <span>Fully private deployment available</span>
-          </div>
+          <p class="hero-note">14-day free trial · No credit card required · $49 per user per month after</p>
         </div>
+        <figure class="hero-shot">
+          <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Collins OS · demo firm</span></div><img src="/assets/screens/app-home.webp" width="1600" height="956" alt="The Collins OS Home screen for a demo firm, showing trust balance, unpaid invoices, billable time, open matters and a Get started checklist." fetchpriority="high" /></div>
+          <figcaption>The Home screen, shown with a fictional demo firm.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-        <div class="dashboard" aria-label="Collins dashboard preview">
-          <div class="app-shell">
-            <aside class="sidebar">
-              <div class="side-dot"></div>
-              <div class="side-item active"></div>
-              <div class="side-item"></div>
-              <div class="side-item"></div>
-              <div class="side-item"></div>
-              <div class="side-item"></div>
-            </aside>
-            <div class="app-main">
-              <div class="topbar">
-                <h3>Firm overview</h3>
-                <div class="avatar"></div>
-              </div>
-              <div class="stats">
-                <div class="stat"><small>Active matters</small><b>148</b></div>
-                <div class="stat"><small>Open tasks</small><b>36</b></div>
-                <div class="stat"><small>Billable today</small><b>27.4h</b></div>
-              </div>
-              <div class="panels">
-                <div class="panel">
-                  <div class="panel-title">Priority matters</div>
-                  <div class="case-row"><div><b>Redwood Holdings</b><br><span>Business dispute</span></div><span class="status">Active</span></div>
-                  <div class="case-row"><div><b>Stonebridge Development</b><br><span>Land use appeal</span></div><span class="status">Due soon</span></div>
-                  <div class="case-row"><div><b>Harrison Estate</b><br><span>Probate administration</span></div><span class="status">Review</span></div>
-                  <div class="case-row"><div><b>Northstar Ventures</b><br><span>Contract review</span></div><span class="status">Active</span></div>
-                </div>
-                <div class="panel">
-                  <div class="panel-title">Firm activity</div>
-                  <div class="activity">
-                    <div class="bar" style="height:42%"></div>
-                    <div class="bar" style="height:65%"></div>
-                    <div class="bar" style="height:54%"></div>
-                    <div class="bar" style="height:88%"></div>
-                    <div class="bar" style="height:72%"></div>
-                    <div class="bar" style="height:95%"></div>
-                    <div class="bar" style="height:68%"></div>
-                  </div>
-                </div>
-              </div>
+    <section class="facts" aria-label="Collins OS at a glance">
+      <div class="container facts-row">
+        <div class="fact"><b>A database for each firm</b><span>No shared table of everyone’s clients.</span></div>
+        <div class="fact"><b>One price, every feature</b><span>$49 per user per month. No tiers or add-ons.</span></div>
+        <div class="fact"><b>Built by a working firm</b><span>From the software Collins Legal built to run itself.</span></div>
+        <div class="fact"><b>Trust ledger that can’t be rewritten</b><span>Append-only, enforced in the database.</span></div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What you get today</span>
+          <h2 id="features-h">The everyday work of a small firm, in one place.</h2>
+          <p>These are in the product now. Anything that isn’t is listed separately under “What’s on the way”, so you know exactly what you’re buying.</p>
+        </div>
+        <div class="grid-3">
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span>
+          <h3>Guided setup</h3>
+          <p>A <b>Get started</b> checklist walks a new firm through firm details, a first client, a first matter, a first time entry, a first invoice, and inviting a teammate. Each step is checked off from your real data, so it never ticks a box you haven’t done.</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+          <h3>Contacts &amp; matters</h3>
+          <p>People and companies in one place, with matters that get standard numbers (for example <i>#1001 — Raman — Estate Plan 2026</i>). Each matter file holds the overview, activity, billing, documents, notes and relationships.</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>Time &amp; rates</h3>
+          <p>Start a timer from anywhere or add entries by hand. Every timekeeper has their own hourly rate, and matters can simply use the timekeeper’s default.</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
+          <h3>Invoices</h3>
+          <p>Draft invoices from unbilled time and expenses, preview the PDF, and finalize when you’re ready. New invoices default to <b>Net 30</b> terms, which you can change per invoice.</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+          <h3>Tasks, calendar &amp; docket</h3>
+          <p>Tasks with due dates appear on the calendar. The docket tracks hearings and deadlines, with a deadline calculator.</p>
+          <p class="note">The built-in court-rule library covers Tennessee today. For other states the calculator counts calendar days only, so confirm every date against the governing rule.</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span>
+          <h3>Trust accounting</h3>
+          <p>An IOLTA trust ledger with client-matter balances and bank-statement reconciliation. The ledger is append-only: entries are added, never quietly rewritten. That is enforced in the database.</p>
+          <p class="note">Collins OS helps you keep the records. Your reconciliation duties under your jurisdiction’s rules stay with your firm.</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <h3>Documents &amp; templates</h3>
+          <p>Generate letters, agreements and forms from your matter details, on your firm’s letterhead. Includes estate-planning starting points (engagement letter, client questionnaire, signing instructions).</p>
+          <p class="note">Every starting point is marked for attorney review and contains no state-specific law.</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span>
+          <h3>Team &amp; permissions</h3>
+          <p>Invite staff with their own sign-ins and decide what each role can see and do, from billing to trust. Reports show how the firm is doing.</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+          <h3>Import from CSV</h3>
+          <p>Bring contacts and matters over from a CSV export. You see a preview first, nothing is written until you apply it, and money is never imported.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt" id="tour" aria-labelledby="tour-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">A look inside</span>
+          <h2 id="tour-h">The real product, with a fictional demo firm.</h2>
+          <p>These are screenshots of Collins OS with made-up clients and matters. No real client data appears anywhere on this site.</p>
+        </div>
+        <div class="tour">
+          <div class="tour-row">
+            <div class="tour-copy">
+              <span class="eyebrow">Matters</span>
+              <h3>Everything about a matter, on one page.</h3>
+              <p>Open a matter and see who the client is, what’s billable, what’s due, and what’s next. The timer sits right there.</p>
+              <ul><li>Standard matter numbers</li><li>Overview, activity, billing, documents and notes tabs</li><li>Hourly, flat-fee or contingency matters</li></ul>
             </div>
+            <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Matter file</span></div><img src="/assets/screens/app-matter.webp" width="1600" height="956" alt="A matter file for an estate-planning matter showing contact details, billable amount, upcoming deadlines and a timer." loading="lazy" decoding="async" /></div>
+          </div>
+          <div class="tour-row">
+            <div class="tour-copy">
+              <span class="eyebrow">Invoices</span>
+              <h3>From logged time to a clean invoice.</h3>
+              <p>Draft an invoice from the time you’ve already logged, check the PDF preview, then finalize. Terms default to Net 30.</p>
+              <ul><li>Lines pulled from unbilled time and expenses</li><li>Preview and download as PDF</li><li>Drafts stay private until you finalize</li></ul>
+            </div>
+            <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Invoice</span></div><img src="/assets/screens/app-invoice.webp" width="1600" height="956" alt="A draft invoice with line items for time entries, hourly rate and amounts, with Preview, Finalize and Edit buttons." loading="lazy" decoding="async" /></div>
+          </div>
+          <div class="tour-row">
+            <div class="tour-copy">
+              <span class="eyebrow">Documents</span>
+              <h3>Letters and agreements from your matter details.</h3>
+              <p>Pick a template and Collins OS fills in the client and matter. Estate-planning starting points are included, each flagged for attorney review.</p>
+              <ul><li>Demand, disengagement and engagement letters</li><li>Fee agreement and envelope templates</li><li>Your firm’s letterhead, not ours</li></ul>
+            </div>
+            <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Generate documents</span></div><img src="/assets/screens/app-documents.webp" width="1600" height="956" alt="The Generate documents screen listing letter and agreement templates, including estate-planning starting points." loading="lazy" decoding="async" /></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="switch">
+    <section id="how-it-works" aria-labelledby="how-h">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Before and after</span>
-          <h2>Replace the stack, not one tool in it.</h2>
-          <p>Everyone wants the AI. Nobody wants the exposure. Meanwhile the rest of the firm runs on a patchwork — practice management here, e-signature there, scheduling somewhere else, client files pasted into a chatbot. Collins replaces the whole stack with one system built around the matter.</p>
+          <span class="eyebrow">How it works</span>
+          <h2 id="how-h">From sign-up to your first invoice in an afternoon.</h2>
+          <p>No sales call and no installation. You sign up, and the product walks you through the rest.</p>
         </div>
-        <div class="switch-grid">
-          <div class="switch-card before">
-            <div class="switch-label">Before Collins</div>
-            <ul>
-              <li>Practice management<span>A subscription that only does part of the job</span></li>
-              <li>E-signature<span>A separate service, one envelope at a time</span></li>
-              <li>Scheduling<span>Booking links and calendar tag</span></li>
-              <li>AI<span>A public chatbot in a browser tab — with client data pasted in</span></li>
-              <li>Documents<span>Word templates scattered across a shared drive</span></li>
-              <li>Client communication<span>Email threads and phone tag</span></li>
-            </ul>
-          </div>
-          <div class="switch-arrow" aria-hidden="true">→</div>
-          <div class="switch-card after">
-            <div class="switch-label">After Collins</div>
-            <ul>
-              <li>One operating system for the whole firm</li>
-              <li>One login for every workflow</li>
-              <li>One database — your firm's own, never shared</li>
-              <li>Private AI grounded in your firm's files, never training a public model</li>
-              <li>Every outbound connection is a switch your firm flips</li>
-              <li>One subscription to cancel the rest</li>
-            </ul>
-          </div>
-        </div>
+        <ol class="steps" style="list-style:none;padding:0;margin:0">
+          <li class="step"><h3>Create your firm</h3><p>Enter your firm name, your name, a work email and a password. Your firm gets its own empty database, and your 14-day trial starts. No card needed.</p></li>
+          <li class="step"><h3>Set up with the checklist</h3><p>Add your firm details, then your first client and matter. Have a client list already? Import contacts and matters from a CSV, after a preview.</p></li>
+          <li class="step"><h3>Do the work</h3><p>Log time with the timer or by hand, track tasks and deadlines, and invite your teammates with their own sign-ins and permissions.</p></li>
+          <li class="step"><h3>Bill and keep the books</h3><p>Draft invoices from your time, send PDFs, record payments, and keep client money in the trust ledger. Add a payment method before the trial ends to keep going.</p></li>
+        </ol>
+        <p class="small-note">Prefer a hand with a larger migration or a private deployment? <a href="#contact" style="text-decoration:underline">Talk to us</a>.</p>
       </div>
     </section>
 
-    <section id="platform">
+    <section class="section-dark" id="security" aria-labelledby="sec-h">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">One connected platform</span>
-          <h2>Everything your firm needs. One system.</h2>
-          <p>Staff re-keying the same client into three tools. Documents scattered across email, desktops, and a document portal. Billing that lags weeks behind the work. That's where a firm's margin goes — so Collins replaces the patchwork with one operating layer built around the matter. Every feature here exists because we needed it first.</p>
+          <span class="eyebrow">Security &amp; data control</span>
+          <h2 id="sec-h">Your firm’s data stays in your firm’s database.</h2>
+          <p>Law firms hold other people’s secrets. Here is specifically how Collins OS is built to protect them, and what we do and don’t claim.</p>
         </div>
-        <div class="features-grid">
-          <article class="feature-card"><div class="feature-icon">01</div><h3>Matter Management</h3><p>Contacts, deadlines, notes, tasks, communications, documents, and billing organized around each matter.</p></article>
-          <article class="feature-card"><div class="feature-icon">02</div><h3>Document Intelligence</h3><p>Search, summarize, compare, classify, and draft using your firm’s document library and templates — with grammar, style, and tone review that runs entirely on your server.</p></article>
-          <article class="feature-card"><div class="feature-icon">03</div><h3>Time & Billing</h3><p>Track time, manage retainers, generate invoices, and monitor collections without leaving the platform.</p></article>
-          <article class="feature-card"><div class="feature-icon">04</div><h3>Calendar & Deadlines</h3><p>Coordinate hearings, meetings, limitation periods, reminders, and matter-specific workflows.</p></article>
-          <article class="feature-card"><div class="feature-icon">05</div><h3>Client Portal &amp; Communication</h3><p>Share documents, send updates, and collect signatures through a secure portal — every message and file tied to the right matter, hosted by your firm.</p></article>
-          <article class="feature-card" id="private-ai"><div class="feature-icon">06</div><h3>Private Legal AI</h3><p>Search, summarize, and draft against your firm’s own files. Inference runs on Collins-managed infrastructure under strict data handling — your documents never train a public model — or entirely on your firm’s own hardware with a private deployment.</p></article>
+        <div class="grid-3">
+          <article class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><h3>A separate database per firm</h3><p>Every firm gets its own database. When you sign in, your session is bound to your firm’s database and no other, so there is no shared table of everyone’s clients to leak from.</p></article>
+          <article class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><h3>Hardware we run, not a big cloud</h3><p>Collins OS runs on dedicated hardware operated by Collins in the United States, not in a hyperscale cloud account. Traffic reaches it through Cloudflare’s secure tunnel.</p></article>
+          <article class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span><h3>Permissions you control</h3><p>Administrators decide what each role can see and do. Billing and trust actions have their own permissions, so staff only get the access they need.</p></article>
+          <article class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><h3>A trust ledger that holds up</h3><p>Trust entries can be added, never quietly rewritten, and reconciliation records are preserved. These rules are enforced in the database, not just in the interface.</p></article>
+          <article class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span><h3>Credentials handled carefully</h3><p>Passwords are stored hashed, never in readable form. Tokens for any account you connect are encrypted at rest. Card numbers never touch Collins OS; card payments will be handled by Stripe.</p></article>
+          <article class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><h3>You own your data</h3><p>Your firm owns everything it puts in. We don’t sell it, advertise against it, or train AI models on it, and you can export it. Details are in the <a href="/privacy/" style="text-decoration:underline">Privacy Policy</a> and <a href="/terms/" style="text-decoration:underline">Terms</a>.</p></article>
         </div>
-      </div>
-    </section>
-
-    <section id="security">
-      <div class="container">
-        <div class="privacy">
+        <div class="callout">
           <div>
-            <span class="eyebrow">Security by architecture</span>
-            <h2>Nothing leaves unless you turn it on.</h2>
-            <p>One system holding everything is only safe if your firm controls where everything lives. To answer a useful question, most legal AI sends your client’s documents to a model running on someone else’s servers. That is the exposure. Collins is built the other way — the AI comes to the data. On a private deployment, matters, documents, billing, and inference all run on hardware your firm controls.</p>
-            <p>The one door open by default is your backup, encrypted before it leaves the premises. Every other outbound path is a switch, and your firm’s hand is on it.</p>
-            <p style="font-size:.9rem; opacity:.75;">The diagram shows the fully private deployment — the top rung of the trust ladder below. Every edition, cloud included, gets its own isolated database (never a shared tenant), the same switches, and a full export whenever you want it.</p>
+            <h3>Need maximum control? Run it on your own hardware.</h3>
+            <p>For firms that need it, Collins OS can be deployed on hardware your firm controls, set up together with our team, so firm data stays on your premises. Private deployments are priced separately.</p>
           </div>
+          <a class="btn btn-light" href="#contact">Ask about a private deployment</a>
+        </div>
+        <p class="fine">No security system is perfect, and we don’t claim certifications we don’t hold. Collins OS is not currently certified under SOC 2 or HIPAA programs. If your firm has a security questionnaire, send it to us.</p>
+      </div>
+    </section>
 
-          <div class="boundary">
-            <svg viewBox="0 0 500 470" role="img" aria-labelledby="bTitle bDesc">
-              <title id="bTitle">The Collins data boundary</title>
-              <desc id="bDesc">All firm data and AI inference stay inside firm-controlled hardware. The only outbound path open by default is an encrypted backup. Microsoft 365, card payments, and remote access are off until the firm switches them on.</desc>
-
-              <rect class="b-box" x="8" y="30" width="270" height="420" rx="18" />
-              <text class="b-label" x="26" y="60" font-size="10.5" letter-spacing="1.6" font-weight="700">YOUR PREMISES · THE BOX</text>
-
-              <g font-size="11.5" text-anchor="middle">
-                <rect class="b-chip" x="26" y="80" width="112" height="40" rx="10" />
-                <text class="b-text" x="82" y="105">Matters</text>
-                <rect class="b-chip" x="148" y="80" width="112" height="40" rx="10" />
-                <text class="b-text" x="204" y="105">Documents</text>
-                <rect class="b-chip" x="26" y="130" width="112" height="40" rx="10" />
-                <text class="b-text" x="82" y="155">Billing &amp; trust</text>
-                <rect class="b-chip" x="148" y="130" width="112" height="40" rx="10" />
-                <text class="b-text" x="204" y="155">Firm knowledge</text>
-              </g>
-
-              <rect class="b-ai" x="26" y="188" width="234" height="86" rx="12" />
-              <text class="b-text" x="143" y="220" text-anchor="middle" font-size="14" font-weight="700">Local AI inference</text>
-              <text class="b-muted" x="143" y="242" text-anchor="middle" font-size="10.5">Reads your files, answers your questions.</text>
-              <text class="b-muted" x="143" y="258" text-anchor="middle" font-size="10.5">No outside model. No training on your data.</text>
-
-              <text class="b-muted" x="143" y="330" text-anchor="middle" font-size="10.5">No telemetry. No analytics. No phone-home.</text>
-              <text class="b-muted" x="143" y="348" text-anchor="middle" font-size="10.5">The box does not report to us.</text>
-
-              <!-- Door 1 — open by default -->
-              <path class="b-on" d="M278 88 H316" />
-              <rect class="b-door-on" x="316" y="64" width="156" height="60" rx="11" />
-              <g transform="translate(330,80)">
-                <rect x="0" y="0" width="26" height="15" rx="7.5" fill="#b9afa4" />
-                <circle cx="18.5" cy="7.5" r="5.4" fill="#0d1b2f" />
-              </g>
-              <text class="b-on-text" x="366" y="83" font-size="11.5" font-weight="700">Encrypted backup</text>
-              <text class="b-on-text" x="330" y="102" font-size="8.6" letter-spacing=".08em" opacity=".85">ON BY DEFAULT</text>
-              <text class="b-on-text" x="330" y="114" font-size="8.6" letter-spacing=".08em" opacity=".85">CIPHERTEXT ONLY</text>
-
-              <text class="b-label" x="316" y="150" font-size="8.8" letter-spacing=".12em" font-weight="700">OFF UNTIL YOU SWITCH IT ON</text>
-
-              <!-- Door 2 -->
-              <path class="b-off" d="M278 186 H316" />
-              <rect class="b-door-off" x="316" y="164" width="156" height="44" rx="11" />
-              <g transform="translate(330,178)">
-                <rect x="0" y="0" width="26" height="15" rx="7.5" fill="rgba(255,255,255,.12)" />
-                <circle cx="7.5" cy="7.5" r="5.4" fill="#7c8ea3" />
-              </g>
-              <text class="b-off-text" x="366" y="181" font-size="11" font-weight="600">Microsoft 365</text>
-              <text class="b-off-text" x="330" y="199" font-size="8.8" opacity=".85">or Google Workspace</text>
-
-              <!-- Door 3 -->
-              <path class="b-off" d="M278 260 H316" />
-              <rect class="b-door-off" x="316" y="238" width="156" height="44" rx="11" />
-              <g transform="translate(330,252)">
-                <rect x="0" y="0" width="26" height="15" rx="7.5" fill="rgba(255,255,255,.12)" />
-                <circle cx="7.5" cy="7.5" r="5.4" fill="#7c8ea3" />
-              </g>
-              <text class="b-off-text" x="366" y="255" font-size="11" font-weight="600">Card payments</text>
-              <text class="b-off-text" x="330" y="273" font-size="8.8" opacity=".85">Your processor, your account</text>
-
-              <!-- Door 4 -->
-              <path class="b-off" d="M278 334 H316" />
-              <rect class="b-door-off" x="316" y="312" width="156" height="44" rx="11" />
-              <g transform="translate(330,326)">
-                <rect x="0" y="0" width="26" height="15" rx="7.5" fill="rgba(255,255,255,.12)" />
-                <circle cx="7.5" cy="7.5" r="5.4" fill="#7c8ea3" />
-              </g>
-              <text class="b-off-text" x="366" y="329" font-size="11" font-weight="600">Remote access</text>
-              <text class="b-off-text" x="330" y="347" font-size="8.8" opacity=".85">Encrypted link to your own box</text>
-            </svg>
-          </div>
-
-          <div class="privacy-wide">
-            <div class="egress">
-              <div class="egress-head">
-                <div>Door</div><div>Default</div><div>What crosses</div><div>Who can read it</div>
-              </div>
-              <div class="egress-row">
-                <div><b>Encrypted backup</b>Off-site copy of the box</div>
-                <div><span class="door on">OPEN</span></div>
-                <div>Your data, encrypted on the box before it leaves</div>
-                <div>You. The storage provider holds ciphertext.</div>
-              </div>
-              <div class="egress-row">
-                <div><b>Microsoft 365 or Google</b>Sign in once in Settings</div>
-                <div><span class="door off">SHUT</span></div>
-                <div>Mail, calendar, and files you choose to sync</div>
-                <div>Your own Microsoft or Google account — one you already control</div>
-              </div>
-              <div class="egress-row">
-                <div><b>Card payments</b>Client-facing billing</div>
-                <div><span class="door off">SHUT</span></div>
-                <div>Payment details only — no matter files, no documents</div>
-                <div>Your payment processor, under your merchant account</div>
-              </div>
-              <div class="egress-row">
-                <div><b>Remote access</b>Working away from the office</div>
-                <div><span class="door off">SHUT</span></div>
-                <div>An encrypted private link between you and your box</div>
-                <div>Only the people your firm authorizes</div>
-              </div>
-            </div>
-            <p class="egress-note">This is the list, not a summary of it. If a path is not here, it does not exist — and note what is missing: Collins itself. <b>On a private deployment, we never receive your data — we cannot be compelled to produce what we do not hold, and a breach on our side cannot reach your clients.</b></p>
-          </div>
-
-          <div class="privacy-cards trio">
-            <div class="privacy-card"><b>Isolated by design</b><span>Every matter, document, and dollar lives in your firm’s own database — never a shared tenant. Firms that need more can step up to dedicated resources or hardware they control outright.</span></div>
-            <div class="privacy-card"><b>Granular access</b><span>Role-based permissions, matter-level controls, audit trails, and secure authentication. Every access is on the record.</span></div>
-            <div class="privacy-card"><b>Integrations on your terms</b><span>Connect the services you already run — Microsoft 365 or Google Workspace, e-signature, card payments. Each one is a switch you flip, into an account you already own.</span></div>
-          </div>
+    <section id="roadmap" aria-labelledby="road-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What’s on the way</span>
+          <h2 id="road-h">Not available yet, so you aren’t surprised.</h2>
+          <p>These are plans, not promises of a date. Early access means it exists but is still being refined.</p>
+        </div>
+        <div class="soon-list">
+          <div class="soon-item"><span class="chip early">Early access</span><div><h3>Case evaluation</h3><p>A structured evaluation built from the matter file, with every line traced to its source. Litigation matters today; probate evaluation is planned. Attorney review required.</p></div></div>
+          <div class="soon-item"><span class="chip soon">Coming soon</span><div><h3>Online card payments</h3><p>Let clients pay invoices by card into your own Stripe account. Not available yet. We’ll tell you when it is.</p></div></div>
+          <div class="soon-item"><span class="chip soon">Coming soon</span><div><h3>Email &amp; calendar connections</h3><p>Connect Microsoft 365 or Google so invoices go out from your own address and your calendar shows alongside deadlines.</p></div></div>
+          <div class="soon-item"><span class="chip soon">Coming soon</span><div><h3>E-signature</h3><p>Send engagement agreements and other documents for signature from the matter.</p></div></div>
+          <div class="soon-item"><span class="chip soon">Coming soon</span><div><h3>QuickBooks Online sync</h3><p>Push issued invoices and operating payments into your own QuickBooks company.</p></div></div>
+          <div class="soon-item"><span class="chip soon">Planned</span><div><h3>AI research &amp; drafting assistant</h3><p>Designed to run on models we host, not to send your matters to an outside AI provider, and never to train on your data.</p></div></div>
+          <div class="soon-item"><span class="chip soon">Planned</span><div><h3>More jurisdictions</h3><p>Court-rule deadlines and the research library beyond Tennessee.</p></div></div>
         </div>
       </div>
     </section>
 
-    <section id="deployment">
+    <section class="section-alt" id="pricing" aria-labelledby="price-h">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">A graduated trust model</span>
-          <h2>Start in the cloud. Go as private as you need.</h2>
-          <p>Every rung is the same Collins — same matters, billing, documents, and AI. What changes is how much of the infrastructure your firm holds itself. Start where you are; step up when your needs change.</p>
+          <span class="eyebrow">Pricing</span>
+          <h2 id="price-h">One price per user. Every feature.</h2>
+          <p>No tiers, no feature gates, and no add-on modules. Start with a 14-day trial and no credit card.</p>
         </div>
-        <div class="trust-grid">
-          <div class="trust-card">
-            <div class="trust-tier">Good</div>
-            <h3>Collins Cloud</h3>
-            <p>The standard edition. Your firm’s own isolated database — never a shared tenant — encrypted at rest and in transit, with AI on Collins-managed infrastructure under strict data handling. Client data never trains a public model.</p>
-            <span class="trust-fit">Right for most firms</span>
-          </div>
-          <div class="trust-card better">
-            <div class="trust-tier">Better</div>
-            <h3>Dedicated resources</h3>
-            <p>Your own dedicated database server and AI inference — no shared compute — for firms with elevated security or compliance requirements, without running hardware yourselves.</p>
-            <span class="trust-fit">For firms with higher requirements</span>
-          </div>
-          <div class="trust-card best">
-            <div class="trust-tier">Best</div>
-            <h3>Private deployment</h3>
-            <p>Collins on hardware your firm controls. Local AI inference next to the documents, firm-controlled retention and networking, and the full boundary shown above — nothing leaves unless you turn it on.</p>
-            <span class="trust-fit">For firms that require maximum isolation</span>
-          </div>
-        </div>
-        <p class="trust-note">Collins Legal — the law firm behind Collins — runs on the same private deployment we offer customers. We don’t have to guess whether the architecture holds up; we practice law on it every day.</p>
-      </div>
-    </section>
-
-    <section id="preview">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Inside Collins</span>
-          <h2>A closer look at the workspace.</h2>
-          <p>The firm dashboard, payments, and docket — the way your team sees them every day. All previews shown with sample data.</p>
-        </div>
-
-        <div class="preview-tabs" role="tablist">
-          <button class="tab active" data-panel="panel-dashboard" type="button">Firm dashboard</button>
-          <button class="tab" data-panel="panel-payments" type="button">Payments</button>
-          <button class="tab" data-panel="panel-docket" type="button">Docket &amp; deadlines</button>
-          <button class="tab" data-panel="panel-calendar" type="button">Weekly calendar</button>
-          <button class="tab" data-panel="panel-marketing" type="button">Marketing</button>
-          <button class="tab" data-panel="panel-writing" type="button">Writing check</button>
-        </div>
-
-        <div class="window active" id="panel-dashboard">
-          <div class="window-bar">
-            <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
-            <span class="window-title">collins — Home</span>
-          </div>
-          <div class="app-frame">
-            <aside class="mini-side" aria-hidden="true">
-              <div class="side-brand"><img src="assets/collins-mark.png" alt="" /><span>Collins</span></div>
-              <div class="side-sec">Practice</div>
-              <span class="side-link on">Home</span>
-              <span class="side-link">Calendar</span>
-              <span class="side-link">Matters</span>
-              <span class="side-link">Contacts</span>
-              <span class="side-link">Docket &amp; deadlines</span>
-              <div class="side-sec">Money</div>
-              <span class="side-link">Billing</span>
-              <span class="side-link">Payments</span>
-              <span class="side-link">Marketing</span>
-              <div class="side-foot">All data isolated to your firm</div>
-            </aside>
-            <div class="mini-main">
-              <div class="crumb">Collins Legal · Home</div>
-              <h4>Good morning, Jordan.</h4>
-              <div class="stats four">
-                <div class="stat"><small>Trust balance</small><b>$84,120.55</b></div>
-                <div class="stat"><small>Outstanding A/R</small><b>$46,910.22</b></div>
-                <div class="stat"><small>Unbilled WIP</small><b>52.4h</b></div>
-                <div class="stat"><small>Open matters</small><b>137</b></div>
-              </div>
-              <div class="mini-cols">
-                <div class="panel">
-                  <div class="panel-title">Recent matters</div>
-                  <div class="case-row"><div><b><span class="matter-num">#10241</span>Alvarez v. Kestrel Logistics</b><br><span>Employment dispute · J. Whitfield</span></div><span class="status">Open</span></div>
-                  <div class="case-row"><div><b><span class="matter-num">#10240</span>Whitmore Family Trust</b><br><span>Estate administration · A. Prieto</span></div><span class="status">Open</span></div>
-                  <div class="case-row"><div><b><span class="matter-num">#10239</span>Brightline Logistics</b><br><span>Contract dispute · J. Whitfield</span></div><span class="status">Open</span></div>
-                  <div class="case-row"><div><b><span class="matter-num">#10238</span>Harper &amp; Voss LLC</b><br><span>Entity formation · A. Prieto</span></div><span class="status">Open</span></div>
-                </div>
-                <div class="panel">
-                  <div class="panel-title">Today's calendar</div>
-                  <div class="cal-row"><time>9:00a</time><div><b>Motion hearing — Alvarez v. Kestrel Logistics</b><span>Dept. 14 · J. Whitfield</span></div></div>
-                  <div class="cal-row"><time>11:30a</time><div><b>Client call — Whitmore Family Trust</b><span>Annual review prep</span></div></div>
-                  <div class="cal-row"><time>2:00p</time><div><b>Team review — discovery responses</b><span>Brightline Logistics · set one</span></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="window" id="panel-payments">
-          <div class="window-bar">
-            <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
-            <span class="window-title">collins — Payments</span>
-          </div>
-          <div class="app-frame">
-            <aside class="mini-side" aria-hidden="true">
-              <div class="side-brand"><img src="assets/collins-mark.png" alt="" /><span>Collins</span></div>
-              <div class="side-sec">Practice</div>
-              <span class="side-link">Home</span>
-              <span class="side-link">Calendar</span>
-              <span class="side-link">Matters</span>
-              <span class="side-link">Contacts</span>
-              <span class="side-link">Docket &amp; deadlines</span>
-              <div class="side-sec">Money</div>
-              <span class="side-link">Billing</span>
-              <span class="side-link on">Payments</span>
-              <span class="side-link">Marketing</span>
-              <div class="side-foot">All data isolated to your firm</div>
-            </aside>
-            <div class="mini-main">
-              <div class="crumb">Collins Legal · Payments</div>
-              <h4>Payments</h4>
-              <div class="stats" style="margin-bottom:18px">
-                <div class="stat"><small>Net</small><b>$23,410.18</b></div>
-                <div class="stat"><small>Operating</small><b>$31,275.40</b></div>
-                <div class="stat"><small>Trust</small><b class="neg">$-7,865.22</b></div>
-              </div>
-              <table class="bill-table">
-                <thead><tr><th>Type</th><th>Contact</th><th>Matter</th><th>Amount</th><th>Date</th></tr></thead>
-                <tbody>
-                  <tr><td><b>Payment</b><br><span class="chip">Operating</span></td><td>Dana Whitmore</td><td>#10240 · Estate administration</td><td>$2,500.00</td><td>Jul 10</td></tr>
-                  <tr><td><b>Payment</b><br><span class="chip">Operating</span></td><td>Brightline Logistics</td><td>#10239 · Contract dispute</td><td>$1,850.00</td><td>Jul 10</td></tr>
-                  <tr><td><b>Disbursement</b><br><span class="chip trust">Trust</span></td><td>Maria Alvarez</td><td>#10241 · Employment dispute</td><td class="neg">$-950.00</td><td>Jul 9</td></tr>
-                  <tr><td><b>Payment</b><br><span class="chip">Operating</span></td><td>Harper &amp; Voss LLC</td><td>#10238 · Entity formation</td><td>$600.00</td><td>Jul 9</td></tr>
-                  <tr><td><b>Payment</b><br><span class="chip">Operating</span></td><td>Noah Okafor</td><td>#10236 · Lease review</td><td>$475.00</td><td>Jul 8</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <div class="window" id="panel-docket">
-          <div class="window-bar">
-            <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
-            <span class="window-title">collins — Docket &amp; deadlines</span>
-          </div>
-          <div class="app-frame">
-            <aside class="mini-side" aria-hidden="true">
-              <div class="side-brand"><img src="assets/collins-mark.png" alt="" /><span>Collins</span></div>
-              <div class="side-sec">Practice</div>
-              <span class="side-link">Home</span>
-              <span class="side-link">Calendar</span>
-              <span class="side-link">Matters</span>
-              <span class="side-link">Contacts</span>
-              <span class="side-link on">Docket &amp; deadlines</span>
-              <div class="side-sec">Money</div>
-              <span class="side-link">Billing</span>
-              <span class="side-link">Payments</span>
-              <span class="side-link">Marketing</span>
-              <div class="side-foot">All data isolated to your firm</div>
-            </aside>
-            <div class="mini-main">
-              <div class="crumb">Collins Legal · Docket &amp; deadlines</div>
-              <h4>Every clock the firm lives by.</h4>
-              <div class="mini-cols">
-                <div class="panel">
-                  <div class="panel-title">Next 7 days</div>
-                  <div class="day-label">Today · Fri, Jul 10</div>
-                  <div class="cal-row"><time>9:00a</time><div><b>Motion hearing — Alvarez v. Kestrel Logistics</b><span>Dept. 14 · J. Whitfield</span></div></div>
-                  <div class="day-label">Mon, Jul 13</div>
-                  <div class="cal-row"><time>9:00a</time><div><b>Discovery responses due — Brightline Logistics</b><span>Set one · A. Prieto</span></div></div>
-                  <div class="day-label">Wed, Jul 15</div>
-                  <div class="cal-row"><time>1:00p</time><div><b>Status conference — Delgado v. Pacific Storage</b><span>Dept. 6 · J. Whitfield</span></div></div>
-                  <div class="day-label">Fri, Jul 17</div>
-                  <div class="cal-row"><time>all day</time><div><b>Filing deadline — Harper &amp; Voss LLC</b><span>Statement of Information</span></div></div>
-                </div>
-                <div class="panel">
-                  <div class="panel-title">Deadline calculator</div>
-                  <div style="color:#6c7b8f; font-size:.9rem">30 days after <b style="color:var(--navy)">Jul 10, 2026</b></div>
-                  <div class="calc-result">
-                    <b>Sunday, August 9, 2026</b>
-                    <span>Lands on a weekend — next business day is Monday, August 10, 2026.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="window" id="panel-calendar">
-          <div class="window-bar">
-            <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
-            <span class="window-title">collins — Calendar</span>
-          </div>
-          <div class="app-frame">
-            <aside class="mini-side" aria-hidden="true">
-              <div class="side-brand"><img src="assets/collins-mark.png" alt="" /><span>Collins</span></div>
-              <div class="side-sec">Practice</div>
-              <span class="side-link">Home</span>
-              <span class="side-link on">Calendar</span>
-              <span class="side-link">Matters</span>
-              <span class="side-link">Contacts</span>
-              <span class="side-link">Docket &amp; deadlines</span>
-              <div class="side-sec">Money</div>
-              <span class="side-link">Billing</span>
-              <span class="side-link">Payments</span>
-              <span class="side-link">Marketing</span>
-              <div class="side-foot">All data isolated to your firm</div>
-            </aside>
-            <div class="mini-main">
-              <div class="crumb">Collins Legal · Calendar</div>
-              <h4>Jul 5–11, 2026</h4>
-              <div class="cal-legend">
-                <span><i class="dot" style="background:#2c4a7c"></i>J. Whitfield</span>
-                <span><i class="dot" style="background:#2f6b43"></i>A. Prieto</span>
-                <span><i class="dot" style="background:#a04a40"></i>D. Kim</span>
-                <span><i class="dot" style="background:#5d3f85"></i>R. Vasquez</span>
-                <span><i class="dot" style="background:#8a5a2a"></i>M. Chen</span>
-                <span><i class="dot" style="background:#4a5b72"></i>Firm</span>
-              </div>
-              <div class="week-wrap">
-                <div class="week">
-                  <div class="cal-heads">
-                    <div></div>
-                    <div class="day-head">Sun<b>5</b></div>
-                    <div class="day-head">Mon<b>6</b></div>
-                    <div class="day-head">Tue<b>7</b></div>
-                    <div class="day-head">Wed<b>8</b></div>
-                    <div class="day-head">Thu<b>9</b></div>
-                    <div class="day-head today">Fri<b>10</b></div>
-                    <div class="day-head">Sat<b>11</b></div>
-                  </div>
-                  <div class="cal-allday">
-                    <div class="allday-label">all-day</div>
-                    <div></div>
-                    <div><div class="banner ev-e">M. Chen — PTO</div></div>
-                    <div></div>
-                    <div><div class="banner ev-c">Discovery responses due</div></div>
-                    <div></div>
-                    <div><div class="banner ev-c">Answer due — Kestrel Logistics</div></div>
-                    <div></div>
-                  </div>
-                  <div class="cal-grid">
-                    <div class="time-col">
-                      <span style="top:0">8a</span><span style="top:40px">9a</span><span style="top:80px">10a</span><span style="top:120px">11a</span><span style="top:160px">12p</span><span style="top:200px">1p</span><span style="top:240px">2p</span><span style="top:280px">3p</span><span style="top:320px">4p</span>
-                    </div>
-                    <div class="day-track weekend"></div>
-                    <div class="day-track">
-                      <div class="ev ev-b" style="top:60px;height:38px"><i>9:30</i>Closing — 40 Birchwood Ln</div>
-                      <div class="ev ev-f" style="top:100px;height:26px;right:51%"><i>10:30</i>Intake</div>
-                      <div class="ev ev-a" style="top:100px;height:26px;left:51%"><i>10:30</i>Call</div>
-                      <div class="ev ev-b" style="top:180px;height:38px"><i>12:30</i>Lunch</div>
-                      <div class="ev ev-f" style="top:260px;height:28px"><i>2:30</i>Closing — 214 Fern Hollow</div>
-                    </div>
-                    <div class="day-track">
-                      <div class="ev ev-e" style="top:40px;height:18px"><i>9:00</i>Staff meeting</div>
-                      <div class="ev ev-a" style="top:60px;height:22px;right:67%"><i>9:30</i>Zoom</div>
-                      <div class="ev ev-c" style="top:60px;height:22px;left:34%;right:34%"><i>9:30</i>Consult</div>
-                      <div class="ev ev-f" style="top:60px;height:22px;left:67%"><i>9:30</i>Call</div>
-                      <div class="ev ev-c" style="top:160px;height:130px;right:40%"><i>12:00</i>Joint pretrial conference</div>
-                      <div class="ev ev-a" style="top:200px;height:28px;left:62%"><i>1:00</i>Client — in person</div>
-                      <div class="ev ev-e" style="top:240px;height:24px;left:62%"><i>2:00</i>Cash flow review</div>
-                    </div>
-                    <div class="day-track">
-                      <div class="ev ev-a" style="top:0;height:56px"><i>8:00</i>Trial prep — Delgado</div>
-                      <div class="ev ev-e" style="top:80px;height:22px;right:51%"><i>10:00</i>Zoning call</div>
-                      <div class="ev ev-d" style="top:80px;height:22px;left:51%"><i>10:00</i>Intake</div>
-                      <div class="ev ev-b" style="top:120px;height:38px"><i>11:00</i>Estate signing — Whitmore</div>
-                      <div class="ev ev-e" style="top:240px;height:48px"><i>2:00</i>Motion review</div>
-                      <div class="ev ev-c" style="top:280px;height:24px;left:55%"><i>3:00</i>Consult</div>
-                    </div>
-                    <div class="day-track">
-                      <div class="ev ev-e" style="top:40px;height:26px;right:45%"><i>9:00</i>Draft order</div>
-                      <div class="ev ev-b" style="top:60px;height:38px;left:58%"><i>9:30</i>Closing — 88 Harborview Dr</div>
-                      <div class="ev ev-c" style="top:80px;height:38px;right:45%"><i>10:00</i>Discovery responses</div>
-                      <div class="ev ev-b" style="top:100px;height:30px;left:58%"><i>10:30</i>Closing — 15 Larkspur Ct</div>
-                      <div class="ev ev-a" style="top:240px;height:38px"><i>2:00</i>Meeting — expert witness</div>
-                      <div class="ev ev-d" style="top:280px;height:26px;left:50%"><i>3:00</i>Team debrief</div>
-                    </div>
-                    <div class="day-track">
-                      <div class="ev ev-c" style="top:40px;height:90px;right:76%"><i>9:00</i>Motion hearing — Alvarez</div>
-                      <div class="ev ev-a" style="top:40px;height:70px;left:25%;right:51%"><i>9:00</i>Hearing — mtn to compel</div>
-                      <div class="ev ev-e" style="top:40px;height:56px;left:50%;right:26%"><i>9:00</i>Prep</div>
-                      <div class="ev ev-a" style="top:40px;height:80px;left:75%"><i>9:00</i>Hearing</div>
-                      <div class="ev ev-d" style="top:180px;height:120px;right:35%"><i>12:30</i>OoO — firm offsite</div>
-                      <div class="ev ev-a" style="top:220px;height:26px;left:67%"><i>1:30</i>Call — settlement</div>
-                      <div class="ev ev-b" style="top:260px;height:30px;left:67%"><i>2:00</i>Engagement letters</div>
-                    </div>
-                    <div class="day-track weekend"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="window" id="panel-marketing">
-          <div class="window-bar">
-            <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
-            <span class="window-title">collins — Marketing</span>
-          </div>
-          <div class="app-frame">
-            <aside class="mini-side" aria-hidden="true">
-              <div class="side-brand"><img src="assets/collins-mark.png" alt="" /><span>Collins</span></div>
-              <div class="side-sec">Practice</div>
-              <span class="side-link">Home</span>
-              <span class="side-link">Calendar</span>
-              <span class="side-link">Matters</span>
-              <span class="side-link">Contacts</span>
-              <span class="side-link">Docket &amp; deadlines</span>
-              <div class="side-sec">Money</div>
-              <span class="side-link">Billing</span>
-              <span class="side-link">Payments</span>
-              <span class="side-link on">Marketing</span>
-              <div class="side-foot">All data isolated to your firm</div>
-            </aside>
-            <div class="mini-main">
-              <div class="crumb">Collins Legal · Marketing</div>
-              <h4>Where clients and fees come from.</h4>
-              <div class="stats four" style="margin-bottom:18px">
-                <div class="stat"><small>Fees collected</small><b>$412,880</b></div>
-                <div class="stat"><small>Avg per matter</small><b>$2,930</b></div>
-                <div class="stat"><small>Matters with revenue</small><b>141</b></div>
-                <div class="stat"><small>Attributed to a channel</small><b>96%</b></div>
-              </div>
-              <div class="panel">
-                <div class="panel-title">Revenue by case type</div>
-                <div class="rev-row"><div class="rev-name"><b>Litigation &amp; Dispute Resolution</b><small>32 matters · avg $4,810</small></div><div class="rev-track"><div class="rev-bar" style="width:76%"></div><span>$153,900</span></div></div>
-                <div class="rev-row"><div class="rev-name"><b>General Legal Counsel</b><small>41 matters · avg $2,470</small></div><div class="rev-track"><div class="rev-bar" style="width:50%"></div><span>$101,270</span></div></div>
-                <div class="rev-row"><div class="rev-name"><b>Real Estate</b><small>24 matters · avg $3,120</small></div><div class="rev-track"><div class="rev-bar" style="width:37%"></div><span>$74,880</span></div></div>
-                <div class="rev-row"><div class="rev-name"><b>Estate Planning</b><small>29 matters · avg $1,830</small></div><div class="rev-track"><div class="rev-bar" style="width:26%"></div><span>$53,070</span></div></div>
-                <div class="rev-row"><div class="rev-name"><b>Business &amp; Corporate</b><small>11 matters · avg $2,950</small></div><div class="rev-track"><div class="rev-bar" style="width:16%"></div><span>$32,450</span></div></div>
-                <div class="rev-row"><div class="rev-name"><b>Criminal</b><small>4 matters · avg $3,900</small></div><div class="rev-track"><div class="rev-bar" style="width:8%"></div><span>$15,600</span></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="window" id="panel-writing">
-          <div class="window-bar">
-            <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
-            <span class="window-title">collins — Generate documents</span>
-          </div>
-          <div class="app-frame">
-            <aside class="mini-side" aria-hidden="true">
-              <div class="side-brand"><img src="assets/collins-mark.png" alt="" /><span>Collins</span></div>
-              <div class="side-sec">Practice</div>
-              <span class="side-link">Home</span>
-              <span class="side-link">Calendar</span>
-              <span class="side-link">Matters</span>
-              <span class="side-link">Contacts</span>
-              <span class="side-link on">Generate documents</span>
-              <div class="side-sec">Money</div>
-              <span class="side-link">Billing</span>
-              <span class="side-link">Payments</span>
-              <span class="side-link">Marketing</span>
-              <div class="side-foot">All data isolated to your firm</div>
-            </aside>
-            <div class="mini-main">
-              <div class="crumb">Collins Legal · Generate documents · Check writing</div>
-              <h4>Review the writing before it goes out.</h4>
-              <div class="wc-draft">Dear Ms. Calloway, Enclosed please find the the settlement agreement for you're review. Pursuant to our conversation heretofore, we has proposed a revised payment schedule for your consideration.</div>
-              <div class="wc-opts"><span>Tone: <b>Plain English</b></span><span>Thorough style rules: <b>on</b></span><span>Voice: <b>“short sentences, no Latin”</b></span></div>
-              <div class="panel">
-                <div class="panel-title">Suggestions</div>
-                <div class="wc-sugg"><div class="wc-kind">Spelling · rule engine</div><div class="wc-fix"><s>the the</s> → <b>the</b></div><div class="wc-note">Possible typo: repeated word.</div></div>
-                <div class="wc-sugg"><div class="wc-kind">Grammar · rule engine</div><div class="wc-fix"><s>you're review</s> → <b>your review</b></div><div class="wc-note">Confusion of “you're” and “your”.</div></div>
-                <div class="wc-sugg"><div class="wc-kind">Grammar · rule engine</div><div class="wc-fix"><s>we has proposed</s> → <b>we have proposed</b></div><div class="wc-note">Subject–verb agreement.</div></div>
-                <div class="wc-sugg"><div class="wc-kind">Tone · local model</div><div class="wc-fix"><s>Pursuant to our conversation heretofore</s> → <b>As we discussed</b></div><div class="wc-note">Plain-English phrasing the client understands.</div></div>
-                <div class="wc-sugg"><div class="wc-kind">Clarity · local model</div><div class="wc-fix"><s>Enclosed please find</s> → <b>I've enclosed</b></div><div class="wc-note">Shorter and more direct.</div></div>
-              </div>
-              <div class="wc-note" style="margin-top:10px">Advisory only — nothing is changed for you. Both engines run on your hardware; the draft never leaves the building.</div>
-            </div>
-          </div>
-        </div>
-
-        <p class="sample-note">Previews shown with sample data. No client information is real.</p>
-      </div>
-    </section>
-
-    <section class="compare" id="comparison">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">A different model</span>
-          <h2>Legal software should work for the firm—not trap the firm.</h2>
-        </div>
-        <div class="compare-table">
-          <div class="compare-row header"><div>Traditional legal SaaS</div><div>Collins</div></div>
-          <div class="compare-row"><div>Your client files live in one shared multi-tenant database</div><div>Every firm gets its own isolated database — or its own box entirely</div></div>
-          <div class="compare-row"><div>The AI ships your documents to an outside model vendor</div><div>The AI runs on Collins hardware next to the documents — no third-party model ever sees them</div></div>
-          <div class="compare-row"><div>Data flows out by default; you audit it later</div><div>Nothing leaves unless you turn it on</div></div>
-          <div class="compare-row"><div>A subpoena or breach at the vendor reaches every client of every firm</div><div>Isolation by database — and on a dedicated box, the vendor holds nothing at all</div></div>
-          <div class="compare-row"><div>Separate tools, bolted together with add-ons</div><div>One system, built around the matter</div></div>
-          <div class="compare-row"><div>Your firm adapts to the software</div><div>The software is deployed on your terms</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Founding firm pricing</span>
-          <h2>One price per seat, locked in early.</h2>
-          <p>Collins is onboarding its founding cohort — the first firms who'll shape the platform. Early customers lock in $49/user pricing for 24 months, with no tiers, no feature gates, and no add-on modules. Pilot it free for two weeks alongside your current system, and only pay if it earns its keep.</p>
-        </div>
-        <div class="pricing-grid">
-          <div class="price-card featured">
-            <div class="founder-badge">Founding cohort · First 100 firms</div>
-            <div class="price-plan">Collins — Founding Firm</div>
-            <div class="price-num">$49<small>/user per month</small></div>
-            <div class="price-sub">Locked for 24 months · two-week pilot · no card to start</div>
-            <ul class="price-list">
-              <li>Founding-cohort rate locked for 24 months, lifetime priority support, and a direct voice in what gets built next</li>
-              <li>Everything included: matters, contacts, calendar, tasks, time &amp; billing, invoicing, payments, trust ledger, reports</li>
-              <li>Sign in with Microsoft 365 or Google — email and calendar connect in minutes, no IT ticket</li>
-              <li>Import your contacts and matters from a CSV export — dry run first, so you see exactly what lands</li>
-              <li>E-signature and client card payments, on your own accounts</li>
-              <li>Your firm's data in its own database — never a shared tenant</li>
-              <li>Cancel anytime and take a full export with you</li>
+        <div class="pricing">
+          <div class="plan featured">
+            <span class="eyebrow">Collins OS Cloud</span>
+            <h3>For solo and small firms</h3>
+            <p class="sub">Runs on Collins-operated hardware. Start in minutes.</p>
+            <p class="price">$49 <small>per user / month</small></p>
+            <p class="sub">14-day free trial · no credit card to start</p>
+            <ul>
+              <li>Every feature in every seat: matters, contacts, time, invoices, trust, tasks, calendar, documents, reports</li>
+              <li>Your own database, separate from every other firm’s</li>
+              <li>CSV import of contacts and matters</li>
+              <li>Email support included for every customer</li>
+              <li>Cancel any time. Your data stays exportable, and a lapsed account is read-only, never locked.</li>
             </ul>
-            <a class="btn" href="https://app.collinsos.com/signup">Start your pilot</a>
-            <div class="price-foot">Every seat gets every feature. When the founding cohort fills, pricing rises for new firms — founding firms keep their rate. If your pilot lapses, your data stays readable — Collins never locks you out of your own records.</div>
+            <!-- TODO(Grover): the earlier site offered "founding firm pricing: $49 locked for 24 months, first 100 firms".
+                 Decide whether that offer still stands for the Jan 1 launch and, if so, add it here and in the Terms. -->
+            <a class="btn btn-primary btn-lg" href="https://app.collinsos.com/signup">Start your free trial</a>
           </div>
-          <div class="price-card">
-            <div class="price-plan">Collins Private</div>
-            <div class="price-num" style="font-size:2.2rem; margin-top:20px;">Your own box</div>
-            <div class="price-sub">Dedicated resources or fully private hardware, for firms that need maximum isolation</div>
-            <ul class="price-list">
-              <li>Collins on hardware your firm controls — or a dedicated, single-tenant cloud instance with no shared AI compute</li>
-              <li>Local AI inference next to your documents; nothing leaves unless you turn it on</li>
-              <li>Firm-controlled data retention and networking</li>
-              <li>Migration from your current practice-management system, handled with you</li>
-              <li>Operator-provisioned, with backups and a tested restore before your data ever arrives</li>
+          <div class="plan">
+            <span class="eyebrow">Collins OS Private</span>
+            <h3>On hardware your firm controls</h3>
+            <p class="sub">For firms that need maximum isolation.</p>
+            <!-- TODO(Grover): price for Private deployments (not published here). -->
+            <p class="price-text">Priced per engagement</p>
+            <p class="sub">Tell us about your firm.</p>
+            <ul>
+              <li>Collins OS set up on hardware your firm controls</li>
+              <li>Provisioned and tested together with our team</li>
+              <li>Migration help from your current system</li>
             </ul>
-            <a class="btn btn-primary" href="mailto:hello@collinsos.com?subject=Collins%20Private%20deployment">Talk to us</a>
-            <div class="price-foot">Priced per engagement — tell us about your firm. Collins Legal, our own practice, runs on this same private deployment every day.</div>
+            <a class="btn btn-lg" href="#contact">Talk to us</a>
           </div>
+        </div>
+        <p class="pricing-fine">Subscriptions renew monthly; seat changes are prorated. Prices can change with at least 30 days’ notice. When online payments launch, they will run through your firm’s own Stripe account under Stripe’s fees, and any Collins OS platform fee will be shown before you turn the feature on. See the <a href="/terms/" style="text-decoration:underline">Terms</a> for the details.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-h">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">FAQ</span>
+          <h2 id="faq-h">Straight answers.</h2>
+        </div>
+        <div class="faq">
+        <details>
+          <summary>Who is Collins OS for?</summary>
+          <div><p>Solo lawyers and small firms who want one system for matters, time, billing and trust accounting without paying for tiers and add-ons. It started as the software Collins Legal, PLC built to run its own practice, and it is now offered to other firms.</p></div>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <div><p>$49 per user per month, with every feature included. New firms get a 14-day free trial, and no credit card is needed to start. Private deployments (on hardware your firm controls) are priced separately, so <a href="#contact">contact us</a>.</p></div>
+        </details>
+        <details>
+          <summary>Where is my data stored, and who can see it?</summary>
+          <div><p>Each firm has its own database, and when you sign in your session is bound to your firm’s database only. Collins OS runs on dedicated hardware operated by Collins in the United States rather than on a big-cloud account. Collins staff who operate the service can technically reach the servers; our <a href="/privacy/">Privacy Policy</a> describes how that access is limited.</p></div>
+        </details>
+        <details>
+          <summary>Do you train AI models on our data?</summary>
+          <div><p>No. Your matters, documents and client information are not used to train AI models. See the Terms (section 4) and the Privacy Policy. The AI assistant is still being built; see “What’s on the way” above.</p></div>
+        </details>
+        <details>
+          <summary>Can I bring my existing data over?</summary>
+          <div><p>Yes. Firm administrators can import contacts and matters from a CSV export, with a preview before anything is written. Money (balances, payments, trust) is not imported. If you’re moving from another system and want help with a larger migration, <a href="#contact">tell us about your firm</a>.</p></div>
+        </details>
+        <details>
+          <summary>Can I get my data out?</summary>
+          <div><p>Your firm owns what it puts into Collins OS and may export it at any time, during the subscription and after it ends (Terms, section 4). If you need an export, email <a href="mailto:hello@collinsos.com">hello@collinsos.com</a>.</p></div>
+        </details>
+        <details>
+          <summary>Can my clients pay online?</summary>
+          <div><p>Not yet. Online card payments are coming soon, built on Stripe so that each firm connects its own Stripe account and funds go to your firm’s account, not through ours. Card payments into trust accounts are not planned for the first release. Until then, record payments (check, cash or transfer) in Collins OS.</p></div>
+        </details>
+        <details>
+          <summary>Does it handle trust (IOLTA) accounting?</summary>
+          <div><p>Yes: a trust ledger with client-matter balances, bank-statement reconciliation, and an append-only record. It supports your bookkeeping; it doesn’t replace your professional duties, and your firm remains responsible for reconciling its trust accounts.</p></div>
+        </details>
+        <details>
+          <summary>Does it work outside Tennessee?</summary>
+          <div><p>The practice-management features (contacts, matters, time, invoices, trust, tasks, documents) work for any firm. The court-rule deadline library and the research library currently cover Tennessee only; elsewhere, use the calendar-day calculator and check each date against your court’s rules.</p></div>
+        </details>
+        <details>
+          <summary>Is there a mobile app?</summary>
+          <div><p>There is no native app yet. The web app works in a phone browser.</p></div>
+        </details>
+        <details>
+          <summary>Are you SOC 2 or HIPAA certified?</summary>
+          <div><p>Not at this time, and we won’t imply otherwise. What we can tell you, specifically, is on this page and in the Privacy Policy. If your firm has security-review questions, <a href="#contact">ask us</a>.</p></div>
+        </details>
+        <details>
+          <summary>What happens if I stop paying?</summary>
+          <div><p>The account becomes read-only. You keep access to your matters and can export your data. We don’t hold a firm’s records hostage over an invoice (Terms, section 3).</p></div>
+        </details>
+        <details>
+          <summary>What support is included?</summary>
+          <div><p>Email support at <a href="mailto:hello@collinsos.com">hello@collinsos.com</a>, included for every customer at every seat count.</p></div>
+        </details>
+        <details>
+          <summary>Is Collins OS a law firm? Is the output legal advice?</summary>
+          <div><p>No. Collins OS is software. It doesn’t provide legal services, and nothing it produces is legal advice. Templates and any AI output must be reviewed by a lawyer.</p></div>
+        </details>
         </div>
       </div>
     </section>
 
-    <section id="access">
+    <section class="section-dark cta-band" aria-labelledby="cta-h">
       <div class="container">
-        <div class="cta">
-          <span class="founder-badge">Founding cohort · Limited to the first 100 firms</span>
-          <h2>Get the AI. Keep the privilege.</h2>
-          <p>Create your firm in about a minute — name, email, password. Your pilot starts with a working practice OS, not a sales call. Run Collins alongside your current system for two weeks — import your contacts and matters from a CSV, connect your email, and see your own firm inside it. Cancel anytime.</p>
-          <div class="hero-actions" style="justify-content:center">
-            <a class="btn" style="background:white;color:var(--navy)" href="https://app.collinsos.com/signup">Start your pilot</a>
-            <a class="btn" style="border:1px solid rgba(255,255,255,.35);color:white" href="https://app.collinsos.com/login">Sign in</a>
-          </div>
-          <p style="margin:26px auto 10px; max-width:650px; color:#cbd5e1; font-size:.92rem;">Rather talk it through first — or interested in a dedicated box? Leave your email and we'll reach out.</p>
-          <form class="signup" id="signupForm">
-            <input type="email" name="email" aria-label="Work email" placeholder="Work email address" required />
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <button class="btn" type="submit">Contact me</button>
-          </form>
+        <span class="eyebrow">Start today</span>
+        <h2 id="cta-h">Try Collins OS with your own firm.</h2>
+        <p>Create your firm in about a minute. Run it alongside your current system for 14 days, with no card on file.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light btn-lg" href="https://app.collinsos.com/signup">Start your free trial</a>
+          <a class="btn btn-lg" href="https://app.collinsos.com/login">Sign in</a>
         </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Contact</span>
+          <h2 id="contact-h">Questions, or want to talk it through first?</h2>
+          <p>Ask about a private deployment, a larger migration, or anything about security. We read every message.</p>
+          <p class="mail">Or email <a href="mailto:hello@collinsos.com">hello@collinsos.com</a></p>
+        </div>
+        <form class="contact" id="contactForm" novalidate>
+          <label>Your name <span class="opt">(optional)</span><input type="text" name="name" autocomplete="name" /></label>
+          <label>Work email<input type="email" name="email" autocomplete="email" required /></label>
+          <label>How can we help? <span class="opt">(optional)</span><textarea name="message" rows="4"></textarea></label>
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-row">
-      <div class="brand"><img class="brand-mark" src="assets/collins-mark.png" alt="" aria-hidden="true" /><span>collins</span></div>
-      <div>© <span id="year"></span> Collins. All rights reserved.</div>
-      <div class="footer-links"><a href="#pricing">Pricing</a><a href="#security">Security</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://app.collinsos.com/login">Sign in</a><a href="mailto:hello@collinsos.com">Contact</a></div>
+  <footer class="site">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/"><img src="/assets/collins-mark.png" width="26" height="28" alt="" /><span>collins</span> <small>OS</small></a>
+          <p class="footer-about">Practice management for solo and small law firms. Built by a working law firm in Nashville, Tennessee.</p>
+        </div>
+        <div>
+          <p class="footer-h">Product</p>
+          <ul>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#how-it-works">How it works</a></li>
+            <li><a href="/#security">Security &amp; data control</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Get started</p>
+          <ul>
+            <li><a href="https://app.collinsos.com/signup">Start free trial</a></li>
+            <li><a href="https://app.collinsos.com/login">Sign in</a></li>
+            <li><a href="/#contact">Contact us</a></li>
+            <li><a href="mailto:hello@collinsos.com">hello@collinsos.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Legal</p>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <!-- TODO(Grover): confirm the legal entity that will operate the standalone Collins OS
+             business on Jan 1, 2027. The existing Privacy/Terms name "Collins Legal, PLC",
+             4101 Charlotte Avenue, Suite F186, Nashville, TN 37209. Update here and in /privacy, /terms. -->
+        <span>&copy; <span id="year">2026</span> Collins OS, operated by Collins Legal, PLC · Nashville, TN</span>
+        <span>Collins OS is software. It does not provide legal services or legal advice.</span>
+      </div>
     </div>
   </footer>
-
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
-    document.getElementById('year').textContent = new Date().getFullYear();
-    document.querySelectorAll('.preview-tabs .tab').forEach(tab => tab.addEventListener('click', () => {
-      document.querySelectorAll('.preview-tabs .tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.window').forEach(w => w.classList.remove('active'));
-      tab.classList.add('active');
-      document.getElementById(tab.dataset.panel).classList.add('active');
-    }));
-    document.getElementById('signupForm').addEventListener('submit', async function(event) {
-      event.preventDefault();
-      const button = this.querySelector('button');
-      const email = this.querySelector('input[name="email"]').value;
-      const honey = this.querySelector('input[name="_honey"]').value;
-      if (honey) return;
-      button.disabled = true;
-      button.textContent = 'Sending…';
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/f7f86bf8cce6f58807a5ad31351f46f4', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ email: email, _subject: 'Collins — contact request from collinsos.com' })
-        });
-        const data = await res.json();
-        if (!res.ok || String(data.success) !== 'true') throw new Error('send failed');
-        button.textContent = 'We’ll be in touch';
-      } catch (err) {
-        button.disabled = false;
-        button.textContent = 'Contact me';
-        alert('Something went wrong — please email hello@collinsos.com directly.');
-      }
-    });
-  </script>
+  <script src="/assets/site.js" defer></script>
 </body>
 </html>
