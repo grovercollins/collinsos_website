@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Opt-in secret scan of staged files. Enable once per clone:
+#   git config core.hooksPath .githooks
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks is not installed. Install it from https://github.com/gitleaks/gitleaks/releases and retry."
+  echo "This hook is opt-in: git config core.hooksPath .githooks"
+  exit 1
+fi
+
+CONFIG="$ROOT/.gitleaks.toml"
+if [[ ! -f "$CONFIG" ]]; then
+  echo "Missing $CONFIG"
+  exit 1
+fi
+
+# Scan only staged changes. --redact keeps secret values out of the terminal.
+gitleaks git --pre-commit --staged --redact=100 --no-banner --config "$CONFIG"
