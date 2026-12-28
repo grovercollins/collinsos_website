@@ -45,6 +45,25 @@ GitHub Pages serves this repo. At the time of writing the Pages source is the br
 `collinsos.com`. DNS: A records for the apex to GitHub Pages IPs `185.199.108.153`, `.109.153`,
 `.110.153`, `.111.153`; a CNAME for `www` to `grovercollins.github.io`. Enable **Enforce HTTPS**.
 
+## Secret scanning
+This is a public repo. Do not commit API keys, OAuth client secrets, database URLs, or tokens.
+
+GitHub secret scanning and push protection should be enabled under **Settings → Code security**
+(GitHub may label this **Advanced Security** / **Secret Protection**). Both are free for public repos.
+
+Local scan of git history (install [gitleaks](https://github.com/gitleaks/gitleaks/releases) first):
+```
+gitleaks git --redact --config .gitleaks.toml --log-opts="--all"
+```
+
+Optional pre-commit hook (opt-in, once per clone):
+```
+git config core.hooksPath .githooks
+```
+The hook runs `gitleaks` on staged files and refuses the commit if it is missing or finds a leak.
+
+Pull requests also run the same scan in GitHub Actions (`.github/workflows/gitleaks.yml`).
+
 ## Checks before merging
 - `npx html-validate` on the four HTML files (recommended ruleset).
 - Load each page headless at desktop and mobile widths: no console errors, no horizontal overflow.

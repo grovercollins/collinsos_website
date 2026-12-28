@@ -1,0 +1,127 @@
+# Gitleaks configuration for the Collins OS marketing site.
+# Extends the default gitleaks ruleset and adds vendor-specific shapes that
+# this product mentions (Stripe, Google, Cloudflare, email, databases, AI APIs).
+#
+# Reference: structure inspired by the public FounderOS / BusinessOS
+# `.gitleaks.toml` (Apache 2.0) at https://github.com/Bennettxai/FounderOS
+# Rules below were written for this repository; they are not a copy of that file.
+# Default gitleaks rules already cover several of these vendors; the extra
+# rules catch older, shorter, or alternate key formats.
+
+title = "Collins OS website gitleaks config"
+
+[extend]
+useDefault = true
+
+# Anthropic keys have used several prefixes (api03, admin01, and older sk-ant- forms).
+[[rules]]
+id = "anthropic-api-key-broad"
+description = "Anthropic API key"
+regex = '''\b(sk-ant-[a-zA-Z0-9\-_]{20,})'''
+keywords = ["sk-ant-"]
+tags = ["key", "anthropic"]
+
+[[rules]]
+id = "xai-api-key"
+description = "xAI API key"
+regex = '''\b(xai-[a-zA-Z0-9\-_]{40,})'''
+keywords = ["xai-"]
+tags = ["key", "xai"]
+
+[[rules]]
+id = "xai-management-key"
+description = "xAI management API key"
+regex = '''\b(xai-token-[a-zA-Z0-9\-_]{20,})'''
+keywords = ["xai-token-"]
+tags = ["key", "xai"]
+
+# Default stripe-access-token requires entropy and can miss patterned values.
+# Catch secret, restricted, and webhook keys by prefix alone.
+[[rules]]
+id = "stripe-secret-or-restricted-key"
+description = "Stripe secret or restricted API key"
+regex = '''\b((?:sk|rk)_(?:live|test|prod)_[a-zA-Z0-9]{16,})'''
+keywords = ["sk_live", "sk_test", "sk_prod", "rk_live", "rk_test", "rk_prod"]
+tags = ["key", "stripe"]
+
+[[rules]]
+id = "stripe-webhook-secret"
+description = "Stripe webhook signing secret"
+regex = '''\b(whsec_[a-zA-Z0-9]{16,})'''
+keywords = ["whsec_"]
+tags = ["key", "stripe"]
+
+[[rules]]
+id = "resend-api-key"
+description = "Resend API key"
+regex = '''\b(re_[a-zA-Z0-9]{24,})'''
+keywords = ["re_"]
+tags = ["key", "resend"]
+
+[[rules]]
+id = "google-oauth-client-secret"
+description = "Google OAuth client secret"
+regex = '''\b(GOCSPX-[a-zA-Z0-9\-_]{20,})'''
+keywords = ["GOCSPX-"]
+tags = ["key", "google", "oauth"]
+
+[[rules]]
+id = "google-service-account-json"
+description = "Google service-account JSON key file"
+regex = '''"type"\s*:\s*"service_account"'''
+keywords = ["service_account"]
+tags = ["key", "google", "gcp"]
+
+[[rules]]
+id = "google-oauth-refresh-token"
+description = "Google OAuth refresh token"
+regex = '''\b(1//[0-9A-Za-z\-_]{20,})'''
+keywords = ["1//"]
+tags = ["key", "google", "oauth"]
+
+# Default Cloudflare rules look for values near the word "cloudflare".
+# Tunnel tokens and API tokens also appear as standalone env assignments.
+[[rules]]
+id = "cloudflare-api-token-assignment"
+description = "Cloudflare API token assignment"
+regex = '''(?i)(?:CLOUDFLARE_API_TOKEN|CF_API_TOKEN|CLOUDFLARE_API_KEY)\s*[=:]\s*['"]?([a-zA-Z0-9_\-]{30,})'''
+keywords = ["cloudflare_api_token", "cf_api_token", "cloudflare_api_key"]
+tags = ["key", "cloudflare"]
+
+[[rules]]
+id = "cloudflare-tunnel-token"
+description = "Cloudflare Tunnel token"
+regex = '''(?i)(?:TUNNEL_TOKEN|CLOUDFLARE_TUNNEL_TOKEN|cloudflared)\s*[=:]\s*['"]?(eyJ[a-zA-Z0-9_\-]{20,}\.[a-zA-Z0-9_\-]{10,}\.[a-zA-Z0-9_\-]{10,})'''
+keywords = ["tunnel_token", "cloudflared", "eyj"]
+tags = ["key", "cloudflare"]
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret API key"
+regex = '''\b(sb_secret_[a-zA-Z0-9]{16,})'''
+keywords = ["sb_secret_"]
+tags = ["key", "supabase"]
+
+[[rules]]
+id = "supabase-service-role-assignment"
+description = "Supabase service-role JWT assignment"
+regex = '''(?i)(?:SUPABASE_SERVICE_ROLE(?:_KEY)?|SERVICE_ROLE_KEY)\s*[=:]\s*['"]?(eyJ[a-zA-Z0-9_\-]{20,}\.[a-zA-Z0-9_\-]{10,}\.[a-zA-Z0-9_\-]{10,})'''
+keywords = ["service_role", "supabase"]
+tags = ["key", "supabase"]
+
+[[rules]]
+id = "postgres-dsn-with-password"
+description = "Postgres or Supabase DSN that includes a password"
+regex = '''(?i)\b((?:postgres(?:ql)?|supabase):\/\/[^:\s'"]+:[^@\s'"]+@[^\/\s'"]+)'''
+keywords = ["postgres://", "postgresql://", "supabase://"]
+tags = ["dsn", "postgres", "supabase"]
+
+# Public identifiers used by this static site. These are not credentials.
+[allowlist]
+description = "Public site identifiers that are meant to be visible in HTML/JS"
+regexes = [
+  '''GTM-[A-Z0-9]+''',
+]
+paths = [
+  '''(?:^|/)\.well-known/microsoft-identity-association\.json$''',
+]
